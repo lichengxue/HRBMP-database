@@ -126,13 +126,18 @@ def survey_page(data: dict) -> str:
 
 def matching_page(data: dict) -> str:
     m = data["matching"]
+    worksheet = json.loads((ROOT / "gui/teaching-materials/matching-worksheet.json").read_text(encoding="utf-8-sig"))
+    print_links = (
+        f'<a class="activity-button-link activity-button-secondary" href="{e(worksheet["pdf"]["path"])}" target="_blank" rel="noopener">Print worksheet (PDF)</a>'
+        f'<a class="activity-button-link activity-button-secondary" href="{e(worksheet["docx"]["path"])}" download>Download Word worksheet</a>'
+    )
     juveniles = "\n".join(f'<button type="button" class="juvenile-card" data-enlarge-image="{j["image"]["path"]}" data-image-label="Young fish {j["letter"]}" aria-label="Enlarge young fish {j["letter"]}"><span>{j["letter"]}</span><img src="{j["image"]["path"]}" alt="Young fish {j["letter"]}, photographed on a measurement grid" loading="lazy" /><small>Enlarge image</small></button>' for j in m["juveniles"])
     options = '<option value="">Choose a letter</option>' + "".join(f'<option value="{j["letter"]}">{j["letter"]}</option>' for j in m["juveniles"])
     adults = "\n".join(f'''<article class="adult-match-card"><div class="adult-match-photo"><img src="{a['image']['path']}" alt="Adult {e(a['name'])}" loading="lazy" /></div><div class="adult-match-body"><h2>{e(a['name'])}</h2><label for="match-{a['id']}">Matching young fish</label><select id="match-{a['id']}" name="{a['id']}">{options}</select><label class="match-reason-label">What features helped you decide?<textarea name="reason-{a['id']}" rows="2" placeholder="Look at body shape, fins, eyes, and markings."></textarea></label></div></article>''' for a in m["adults"])
     return f'''    <section class="tab-page activity-page" id="activity-match-fish" data-tab-page="activity-match-fish">
       <header class="activity-page-header"><a href="#education-classroom" data-tab-link="education-classroom">&larr; Classroom Activities</a><h1 tabindex="-1">Match the Young Fish to the Adult</h1><p>Choose the young-fish letter for each adult. Look closely at body shape, fins, eyes, and markings—and explain your evidence.</p></header>
       <section class="activity-panel young-fish-panel" aria-labelledby="young-fish-title"><h2 id="young-fish-title">Meet the young fish</h2><div class="juvenile-grid">{juveniles}</div></section>
-      <form id="fish-matching-form"><div class="adult-match-grid">{adults}</div><div class="activity-actions matching-actions"><button type="submit">Compare my matches</button><button type="button" data-print-activity>Print worksheet</button><button type="reset" class="activity-button-secondary">Start over</button></div><p id="matching-status" role="status"></p></form>
+      <form id="fish-matching-form"><div class="adult-match-grid">{adults}</div><div class="activity-actions matching-actions"><button type="submit">Compare my matches</button>{print_links}<button type="reset" class="activity-button-secondary">Start over</button></div><p id="matching-status" role="status"></p></form>
       <section id="matching-review" class="activity-panel" hidden aria-labelledby="matching-review-title"><h2 id="matching-review-title" tabindex="-1">Your matches, side by side</h2><p>Discuss which features support each match and which features change as fish grow.</p><div id="matching-comparisons"></div></section>
       <dialog id="activity-image-dialog" class="activity-image-dialog" aria-labelledby="activity-image-title"><button type="button" id="activity-image-close" aria-label="Close enlarged image">Close &times;</button><h2 id="activity-image-title"></h2><img id="activity-image-large" alt="" /></dialog>
     </section>
@@ -188,6 +193,7 @@ def build(data: dict) -> None:
     css = '  <link rel="stylesheet" href="education-activities.css?v=1.2.7" />'
     if 'href="education-activities.css?' not in text:
         text = text.replace("</head>", css + "\n</head>")
+    text = re.sub(r'(href="education-activities.css\?v=)[^\"]+', r'\g<1>1.2.7-worksheet', text)
     js = '  <script src="education-activities.js?v=1.2.7"></script>'
     if 'src="education-activities.js?' not in text:
         text = text.replace("</body>", js + "\n</body>")

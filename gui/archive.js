@@ -11,6 +11,17 @@
     other: 'Unclassified file'
   };
   const PROGRAM_NAMES = { FJS: 'Fall Juvenile Survey', LRS: 'Long River Survey', BSS: 'Beach Seine Survey' };
+  // LIFE.STAGE in the FJS dictionary; see docs/fjs_photo_filename_conventions.md.
+  const FJS_LIFE_STAGES = {
+    '00': 'Unidentified',
+    '01': 'Egg',
+    '02': 'Yolk-sac larvae',
+    '03': 'Post-yolk-sac larvae',
+    '04': 'Young-of-year',
+    '05': 'Yearling',
+    '06': 'Older than yearling',
+    '07': 'Yearling or older'
+  };
   const DATA_TYPE_GROUPS = {
     processed_abundance_count: 'Abundance / Counts',
     representative_species_image: 'Fish Images',
@@ -109,9 +120,29 @@
     return configuration.publishableKey;
   }
 
+  function fjsImageLifeStageCode(row) {
+    if (row.program !== 'FJS' || row.asset_kind !== 'representative_species_image') return null;
+    const storedCode = String(row.life_stage_code ?? '').trim();
+    if (storedCode) return /^\d{1,2}$/.test(storedCode) ? storedCode.padStart(2, '0') : storedCode;
+    // Match the importer: numeric or J-prefixed jar, with an optional final sequence.
+    const match = String(row.original_file_name || '').match(/^(\d+_\d{8}_\d+)_(?:J)?\d+_\d{3}_(\d{2})_\d{2}_\d{2}(?:_\d{2})?\.jpe?g$/i);
+    return match && (!row.sample_id || match[1] === row.sample_id) ? match[2] : null;
+  }
+
+  function lifeStageLabel(value) {
+    return /^young[ -]of(?:[ -]the)?[ -]year$/i.test(String(value)) ? 'Young-of-year' : value;
+  }
+
+  function commonNameLabel(value) {
+    return String(value || '').toLowerCase().replace(/(^|[\s/-])\p{L}/gu, (letter) => letter.toUpperCase());
+  }
+
   function normalizeItem(row) {
     const [year, month, day] = String(row.sample_date || '').split('-').map(Number);
     const numberOrNull = (value) => value === null || value === undefined || value === '' ? null : Number(value);
+    const lifeStageCode = fjsImageLifeStageCode(row);
+    const lifeStage = Object.hasOwn(FJS_LIFE_STAGES, lifeStageCode) ? FJS_LIFE_STAGES[lifeStageCode] : null;
+    const recordedStages = Array.isArray(row.available_life_stages) ? row.available_life_stages : [];
     return {
       ...row,
       year: year || null,
@@ -127,12 +158,13 @@
       region_code: row.river_region_code || '',
       station_id: row.sample_id || row.catalog_id,
       station_name: row.sample_id || 'Metadata pending',
-      common_name: row.common_name || 'Species unassigned',
+      common_name: commonNameLabel(row.common_name) || 'Species unassigned',
       display_kind: row.asset_kind,
       available: row.available === true,
       metadata_linked: row.metadata_linked === true,
       available_variables: Array.isArray(row.available_variables) ? row.available_variables : [],
-      available_life_stages: Array.isArray(row.available_life_stages) ? row.available_life_stages : []
+      life_stage_code: lifeStageCode ?? row.life_stage_code ?? null,
+      available_life_stages: [...new Set([...recordedStages.map(lifeStageLabel), ...(lifeStage ? [lifeStage] : [])])]
     };
   }
 
@@ -211,8 +243,9 @@
   function filterDatabaseItems(items, scope, filters = {}) {
     const matches = (value, selected) => !selected || selected === 'all' || String(value || '').toLowerCase() === String(selected).toLowerCase();
     const inRange = (value, start, end) => {
-      const lower = start && start !== 'all' ? Number(start) : null;
-      const upper = end && end !== 'all' ? Number(end) : null;
+      const hasBound = (bound) => bound !== null && bound !== undefined && bound !== '' && bound !== 'all';
+      const lower = hasBound(start) ? Number(start) : null;
+      const upper = hasBound(end) ? Number(end) : null;
       if (lower === null && upper === null) return true;
       return value !== null && value !== undefined && (lower === null || value >= lower) && (upper === null || value <= upper);
     };
@@ -222,9 +255,10 @@
       if (!matches(item.monitoring_program, filters.program) && !matches(item.program, filters.program)) return false;
       if (!matches(item.river_region_name, filters.region) || !matches(item.sample_id, filters.sample)) return false;
       if (!inRange(item.year, filters.yearStart, filters.yearEnd) || !inRange(item.month, filters.monthStart, filters.monthEnd) || !inRange(item.day, filters.dayStart, filters.dayEnd)) return false;
+      if (!inRange(item.river_mile, filters.riverMileStart, filters.riverMileEnd)) return false;
       if (scope === 'environmental') return !filters.variable || filters.variable === 'all' || item.available_variables.includes(filters.variable);
       if (!matches(item.common_name, filters.species) || !matches(item.asset_kind, filters.dataType)) return false;
-      if (filters.lifeStage && filters.lifeStage !== 'all' && !item.available_life_stages.includes(filters.lifeStage)) return false;
+      if (filters.lifeStage && filters.lifeStage !== 'all' && !item.available_life_stages.includes(lifeStageLabel(filters.lifeStage))) return false;
       if (filters.availability === 'available' && !item.available) return false;
       if (filters.availability === 'awaiting_upload' && item.available) return false;
       if (filters.availability === 'metadata_pending' && (item.metadata_linked || !item.available)) return false;
@@ -232,5 +266,5 @@
     });
   }
 
-  root.HRBMPArchive = { DATA_TYPES, DATA_TYPE_GROUPS, PROGRAM_NAMES, isPublicCatalogItem, isFolderPlaceholder, searchItems, resultPage, fileDescription, isPublishableKey, fetchPublishableKey, fetchAvailability, normalizeItem, buildMapRows, buildImageMapRows, isImageItem, filterImageItems, groupItemsByDataType, requestItems, filterDatabaseItems };
+  root.HRBMPArchive = { DATA_TYPES, DATA_TYPE_GROUPS, PROGRAM_NAMES, FJS_LIFE_STAGES, isPublicCatalogItem, isFolderPlaceholder, searchItems, resultPage, fileDescription, isPublishableKey, fetchPublishableKey, fetchAvailability, normalizeItem, buildMapRows, buildImageMapRows, isImageItem, filterImageItems, groupItemsByDataType, requestItems, filterDatabaseItems };
 })(typeof window === 'undefined' ? globalThis : window);

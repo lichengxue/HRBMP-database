@@ -7,9 +7,9 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
-  <link rel="stylesheet" href="style.css?v=1.2.7" />
+  <link rel="stylesheet" href="style.css?v=1.2.7-readiness" />
   <link rel="stylesheet" href="fish-tales.css?v=1.2.7" />
-  <link rel="stylesheet" href="education-activities.css?v=1.2.7" />
+  <link rel="stylesheet" href="education-activities.css?v=1.2.7-worksheet" />
 </head>
 <body>
   <header class="site-nav">
@@ -30,12 +30,12 @@
           <a href="#program-description" data-tab-link="program-description">Program Description</a>
           <div class="nav-submenu" aria-label="Program Description subsections">
             <a href="#program-description" data-tab-link="program-description">Program Overview</a>
-            <a href="#survey-fall-juvenile" data-tab-link="survey-fall-juvenile">Fall Juvenile Survey</a>
-            <a href="#survey-long-river-ichthyoplankton" data-tab-link="survey-long-river-ichthyoplankton">Long River Ichthyoplankton Survey</a>
-            <a href="#survey-beach-seine" data-tab-link="survey-beach-seine">Beach Seine Survey</a>
-            <a href="#survey-water-quality" data-tab-link="survey-water-quality">Water Quality Survey</a>
-            <a href="#survey-striped-bass-stocking-evaluation" data-tab-link="survey-striped-bass-stocking-evaluation">Striped Bass Stocking and Evaluation</a>
-            <a href="#survey-atlantic-tomcod-stock-assessment" data-tab-link="survey-atlantic-tomcod-stock-assessment">Atlantic Tomcod Stock Assessment</a>
+            <a href="https://storymaps.arcgis.com/stories/33cff0351de74ea9a6c386678a7c598f" target="_blank" rel="noopener">Fall Juvenile Survey</a>
+            <a href="https://storymaps.arcgis.com/stories/4e3352d859ac4066866bf1c2b039e139" target="_blank" rel="noopener">Long River Ichthyoplankton Survey</a>
+            <a href="https://storymaps.arcgis.com/stories/29e5f63404d7471c8e402551600e30cc" target="_blank" rel="noopener">Beach Seine Survey</a>
+            <a href="https://storymaps.arcgis.com/stories/70076c57896843e78a63756a559a0944" target="_blank" rel="noopener">Water Quality Survey</a>
+            <a href="https://storymaps.arcgis.com/stories/bbf6c97be6d94ee48396a434ed241e29" target="_blank" rel="noopener">Striped Bass Stocking and Evaluation</a>
+            <a href="https://storymaps.arcgis.com/stories/fb26c3248eb64a9c9d67fa00e696769e" target="_blank" rel="noopener">Atlantic Tomcod Stock Assessment</a>
           </div>
         </div>
         <div class="nav-dropdown">
@@ -52,7 +52,7 @@
             <a href="#environmental-data-request" data-tab-link="environmental-data-request">Data Request</a>
           </div>
         </div>
-        <a href="#sampling-image-catalog" data-tab-link="sampling-image-catalog">Sampling Image Catalog</a>
+        <a href="#sampling-image-catalog" data-tab-link="sampling-image-catalog">Specimen Image Catalog</a>
         <div class="nav-dropdown">
           <a href="#education-current-research" data-tab-link="education-current-research">Research</a>
           <div class="nav-submenu" aria-label="Research subsections">
@@ -176,11 +176,11 @@
               <h1>HRBMP Data Portal</h1>
             <p class="portal-version">Beta Version 1.2.7</p>
               <p class="lead">
-                Browse HRBMP program information, biological observations,
-                environmental measurements, and sampling image records.
+                Browse HRBMP survey information, biological observations,
+                environmental measurements, and photos of preserved specimens.
               </p>
               <div class="home-action-row" aria-label="Featured HRBMP links">
-                <a href="https://www.youtube.com/watch?v=J2TWs7Vs-Sg" target="_blank" rel="noopener">HRBMP Program Overview</a>
+                <a href="https://www.youtube.com/watch?v=J2TWs7Vs-Sg" target="_blank" rel="noopener">HRBMP Program Overview (Video)</a>
                 <a href="https://you.stonybrook.edu/chenlab/" target="_blank" rel="noopener">Chen Lab Website</a>
               </div>
             </div>
@@ -194,11 +194,11 @@
               </div>
               <div class="metric-grid compact">
                 <article class="metric-card">
-                  <span>Stations</span>
+                  <span>Mapped Locations</span>
                   <strong id="count-stations">-</strong>
                 </article>
                 <article class="metric-card">
-                  <span>Sampling Events</span>
+                  <span>Samples</span>
                   <strong id="count-events">-</strong>
                 </article>
                 <article class="metric-card">
@@ -206,7 +206,7 @@
                   <strong id="count-taxa">-</strong>
                 </article>
                 <article class="metric-card">
-                  <span>Observations</span>
+                  <span>Count Records</span>
                   <strong id="count-observations">-</strong>
                 </article>
               </div>
@@ -277,101 +277,50 @@
         </div>
       </section>
 
-      <section class="homepage-disclaimer data-panel" aria-label="Development disclaimer">
-        <h2>Development Disclaimer</h2>
+      <section class="homepage-disclaimer data-panel" aria-label="Data access">
+        <h2>Data Access</h2>
         <p>
-          This portal is a development interface for reviewing HRBMP database structure,
-          metadata, data-access workflows, and map display concepts. Example records,
-          availability layers, and downloads should not be interpreted as an official
-          HRBMP data release until reviewed datasets and release rules are finalized.
+          This beta portal shows catalog information for HRBMP data and specimen images.
+          Detailed datasets and images are released after review under the
+          <a href="https://you.stonybrook.edu/hrbmp/files/2024/02/HRBMP_DataSharingPolicy-f253c4f473adf36f.pdf" target="_blank" rel="noopener">HRBMP Data Sharing Policy</a>.
         </p>
       </section>
     </section>
 
     <section class="tab-page" id="program-description" data-tab-page="program-description">
       <div class="page-header">
-        <p class="eyebrow">Program Description</p>
-      </div>
-
-      <div class="content-grid two-column">
-        <article class="text-panel">
-          <h2>Purpose</h2>
-          <p>
-            This GUI organizes HRBMP information around monitoring stations, sampling
-            events, biological observations, environmental observations, and source
-            metadata. The portal keeps the workflow transparent for scientific users
-            while the database structure is still being refined.
-          </p>
-        </article>
-        <article class="text-panel">
-          <h2>Data Workflow</h2>
-          <ol class="workflow-list">
-            <li>Load validated source tables into SQLite.</li>
-            <li>Export analysis-ready JSON summaries for the static GUI.</li>
-            <li>Review coverage by station, time period, taxonomic group, and data type.</li>
-            <li>Update records with reviewed HRBMP data and documentation.</li>
-          </ol>
-        </article>
-      </div>
-
-      <div class="content-grid three-column">
-        <article class="schema-card">
-          <span>01</span>
-          <h3>Stations</h3>
-          <p>Location, river mile, region, and station notes.</p>
-        </article>
-        <article class="schema-card">
-          <span>02</span>
-          <h3>Sampling Events</h3>
-          <p>Sampling date, gear, program, depth, and event metadata.</p>
-        </article>
-        <article class="schema-card">
-          <span>03</span>
-          <h3>Biological Observations</h3>
-          <p>Taxa, counts, abundance units, and specimen preservation fields.</p>
-        </article>
-        <article class="schema-card">
-          <span>04</span>
-          <h3>Environmental Observations</h3>
-          <p>HRBMP environmental data availability.</p>
-        </article>
-        <article class="schema-card">
-          <span>05</span>
-          <h3>Metadata Sources</h3>
-          <p>File provenance, contacts, institutions, and date-added fields.</p>
-        </article>
+        <h1 class="eyebrow">Program Description</h1>
       </div>
 
       <section class="data-panel survey-overview-panel">
         <div>
           <h2>The HRBMP Surveys</h2>
           <p>
-            HRBMP uses distinct survey programs with different gear types to represent fish across life stages
-            and river regions, with major survey coverage extending along the Hudson River between Albany and New York City.
+            The HRBMP uses multiple surveys with different gear types to monitor fish across life stages and river regions, with major sampling coverage extending along the Hudson River Estuary from Troy, NY to the Battery in New York City.
           </p>
         </div>
         <div class="survey-card-grid">
-          <a class="survey-card" href="#survey-fall-juvenile" data-tab-link="survey-fall-juvenile">
+          <a class="survey-card" href="https://storymaps.arcgis.com/stories/33cff0351de74ea9a6c386678a7c598f" target="_blank" rel="noopener">
             <span>Survey</span>
             <strong>Fall Juvenile Survey</strong>
           </a>
-          <a class="survey-card" href="#survey-long-river-ichthyoplankton" data-tab-link="survey-long-river-ichthyoplankton">
+          <a class="survey-card" href="https://storymaps.arcgis.com/stories/4e3352d859ac4066866bf1c2b039e139" target="_blank" rel="noopener">
             <span>Survey</span>
             <strong>Long River Ichthyoplankton Survey</strong>
           </a>
-          <a class="survey-card" href="#survey-beach-seine" data-tab-link="survey-beach-seine">
+          <a class="survey-card" href="https://storymaps.arcgis.com/stories/29e5f63404d7471c8e402551600e30cc" target="_blank" rel="noopener">
             <span>Survey</span>
             <strong>Beach Seine Survey</strong>
           </a>
-          <a class="survey-card" href="#survey-water-quality" data-tab-link="survey-water-quality">
+          <a class="survey-card" href="https://storymaps.arcgis.com/stories/70076c57896843e78a63756a559a0944" target="_blank" rel="noopener">
             <span>Survey</span>
             <strong>Water Quality Survey</strong>
           </a>
-          <a class="survey-card" href="#survey-striped-bass-stocking-evaluation" data-tab-link="survey-striped-bass-stocking-evaluation">
+          <a class="survey-card" href="https://storymaps.arcgis.com/stories/bbf6c97be6d94ee48396a434ed241e29" target="_blank" rel="noopener">
             <span>Survey</span>
             <strong>Striped Bass Stocking and Evaluation</strong>
           </a>
-          <a class="survey-card" href="#survey-atlantic-tomcod-stock-assessment" data-tab-link="survey-atlantic-tomcod-stock-assessment">
+          <a class="survey-card" href="https://storymaps.arcgis.com/stories/fb26c3248eb64a9c9d67fa00e696769e" target="_blank" rel="noopener">
             <span>Survey</span>
             <strong>Atlantic Tomcod Stock Assessment</strong>
           </a>
@@ -391,11 +340,10 @@
       <article class="survey-detail-panel data-panel">
         <h2>Survey Context</h2>
         <p>
-          This survey is one of the six HRBMP survey pages listed under the official HRBMP The Surveys section.
-          Survey-specific protocol fields, coverage notes, and database links can be added here as reviewed documentation is finalized.
+          Explore sampling methods, survey coverage, and the monitoring history in the official HRBMP StoryMap.
         </p>
         <div class="history-source-links">
-          <a href="https://you.stonybrook.edu/hrbmp/the-surveys/fall-juvenile-survey/" target="_blank" rel="noopener">Official Fall Juvenile Survey Page</a>
+          <a href="https://storymaps.arcgis.com/stories/33cff0351de74ea9a6c386678a7c598f" target="_blank" rel="noopener">Open Fall Juvenile Survey StoryMap</a>
         </div>
       </article>
     </section>
@@ -408,11 +356,10 @@
       <article class="survey-detail-panel data-panel">
         <h2>Survey Context</h2>
         <p>
-          This survey is one of the six HRBMP survey pages listed under the official HRBMP The Surveys section.
-          Survey-specific protocol fields, coverage notes, and database links can be added here as reviewed documentation is finalized.
+          Explore sampling methods, survey coverage, and the monitoring history in the official HRBMP StoryMap.
         </p>
         <div class="history-source-links">
-          <a href="https://you.stonybrook.edu/hrbmp/the-surveys/long-river-ichthyoplankton-survey/" target="_blank" rel="noopener">Official Long River Ichthyoplankton Survey Page</a>
+          <a href="https://storymaps.arcgis.com/stories/4e3352d859ac4066866bf1c2b039e139" target="_blank" rel="noopener">Open Long River Ichthyoplankton Survey StoryMap</a>
         </div>
       </article>
     </section>
@@ -425,11 +372,10 @@
       <article class="survey-detail-panel data-panel">
         <h2>Survey Context</h2>
         <p>
-          This survey is one of the six HRBMP survey pages listed under the official HRBMP The Surveys section.
-          Survey-specific protocol fields, coverage notes, and database links can be added here as reviewed documentation is finalized.
+          Explore sampling methods, survey coverage, and the monitoring history in the official HRBMP StoryMap.
         </p>
         <div class="history-source-links">
-          <a href="https://you.stonybrook.edu/hrbmp/the-surveys/beach-seine-survey/" target="_blank" rel="noopener">Official Beach Seine Survey Page</a>
+          <a href="https://storymaps.arcgis.com/stories/29e5f63404d7471c8e402551600e30cc" target="_blank" rel="noopener">Open Beach Seine Survey StoryMap</a>
         </div>
       </article>
     </section>
@@ -442,11 +388,10 @@
       <article class="survey-detail-panel data-panel">
         <h2>Survey Context</h2>
         <p>
-          This survey is one of the six HRBMP survey pages listed under the official HRBMP The Surveys section.
-          Survey-specific protocol fields, coverage notes, and database links can be added here as reviewed documentation is finalized.
+          Explore sampling methods, survey coverage, and the monitoring history in the official HRBMP StoryMap.
         </p>
         <div class="history-source-links">
-          <a href="https://you.stonybrook.edu/hrbmp/the-surveys/water-quality-survey/" target="_blank" rel="noopener">Official Water Quality Survey Page</a>
+          <a href="https://storymaps.arcgis.com/stories/70076c57896843e78a63756a559a0944" target="_blank" rel="noopener">Open Water Quality Survey StoryMap</a>
         </div>
       </article>
     </section>
@@ -459,11 +404,10 @@
       <article class="survey-detail-panel data-panel">
         <h2>Survey Context</h2>
         <p>
-          This survey is one of the six HRBMP survey pages listed under the official HRBMP The Surveys section.
-          Survey-specific protocol fields, coverage notes, and database links can be added here as reviewed documentation is finalized.
+          Explore sampling methods, survey coverage, and the monitoring history in the official HRBMP StoryMap.
         </p>
         <div class="history-source-links">
-          <a href="https://you.stonybrook.edu/hrbmp/the-surveys/striped-bass-stocking-and-evaluation/" target="_blank" rel="noopener">Official Striped Bass Stocking and Evaluation Page</a>
+          <a href="https://storymaps.arcgis.com/stories/bbf6c97be6d94ee48396a434ed241e29" target="_blank" rel="noopener">Open Striped Bass Stocking and Evaluation StoryMap</a>
         </div>
       </article>
     </section>
@@ -476,11 +420,10 @@
       <article class="survey-detail-panel data-panel">
         <h2>Survey Context</h2>
         <p>
-          This survey is one of the six HRBMP survey pages listed under the official HRBMP The Surveys section.
-          Survey-specific protocol fields, coverage notes, and database links can be added here as reviewed documentation is finalized.
+          Explore sampling methods, survey coverage, and the monitoring history in the official HRBMP StoryMap.
         </p>
         <div class="history-source-links">
-          <a href="https://you.stonybrook.edu/hrbmp/the-surveys/atlantic-tomcod-stock-assessment/" target="_blank" rel="noopener">Official Atlantic Tomcod Stock Assessment Page</a>
+          <a href="https://storymaps.arcgis.com/stories/fb26c3248eb64a9c9d67fa00e696769e" target="_blank" rel="noopener">Open Atlantic Tomcod Stock Assessment StoryMap</a>
         </div>
       </article>
     </section>
@@ -547,35 +490,37 @@
             <select id="bio-life-stage"></select>
           </label>
           <label>
-            Monitoring Program
+            Survey
             <select id="bio-program"></select>
           </label>
           <label>Region<select id="bio-region"></select></label>
+          <label>River Distance Start<select id="bio-river-mile-start"></select></label>
+          <label>River Distance End<select id="bio-river-mile-end"></select></label>
           <label>Sample<select id="bio-sample"></select></label>
           <label>Data Type<select id="bio-data-type"></select></label>
           <label>Availability<select id="bio-availability"><option value="all">All Statuses</option><option value="available">Available on request</option></select></label>
           <label>
-            Year From
+            Year Start
             <select id="bio-year-start"></select>
           </label>
           <label>
-            Year To
+            Year End
             <select id="bio-year-end"></select>
           </label>
           <label>
-            Month From
+            Month Start
             <select id="bio-month-start"></select>
           </label>
           <label>
-            Month To
+            Month End
             <select id="bio-month-end"></select>
           </label>
           <label>
-            Day From
+            Day Start
             <select id="bio-day-start"></select>
           </label>
           <label>
-            Day To
+            Day End
             <select id="bio-day-end"></select>
           </label>
           <button type="button" class="secondary-button filter-action" data-clear-database="biological" title="Clear filters" aria-label="Clear biological filters"><i data-lucide="rotate-ccw" aria-hidden="true"></i><span>Clear filters</span></button>
@@ -585,35 +530,32 @@
 
       <div class="map-workspace">
         <aside class="layer-panel" aria-label="Biological map layers">
-          <h2>Layers</h2>
+          <h2>Map Options</h2>
           <label class="map-type-control">
             Map Type
             <select id="bio-basemap">
-              <option value="street" selected>Street Map</option>
-              <option value="light">Light Reference</option>
+              <option value="street" selected>Streets</option>
+              <option value="light">Light Gray Canvas</option>
               <option value="topographic">Topographic</option>
-              <option value="satellite">ArcGIS Satellite Imagery</option>
+              <option value="satellite">Imagery</option>
             </select>
           </label>
-          <h3 class="layer-subheading">GIS Layers</h3>
+          <h3 class="layer-subheading">Layers</h3>
           <label class="layer-option">
             <input type="checkbox" id="layer-records" checked />
             <span>Biological Records</span>
           </label>
           <label class="layer-option">
             <input type="checkbox" id="layer-regional-totals" checked />
-            <span>Regional Totals</span>
+            <span>Regional Record Totals<small>Records matching the active filters</small></span>
           </label>
           <label class="layer-option">
             <input type="checkbox" id="layer-region-reference" checked />
-            <span>HRBMP Region Boundaries</span>
-          </label>
-          <label class="layer-option">
-            <input type="checkbox" id="layer-river-centerline" checked />
-            <span>Hudson River Centerline</span>
+            <span>Region Reference Lines</span>
           </label>
 
           <div class="layer-stats" id="bio-map-stats"></div>
+          <p class="map-reference-note">Region lines and regional totals are approximate references. Sample locations use catalog coordinates.</p>
         </aside>
 
         <section class="map-panel" aria-label="Hudson River biological availability map">
@@ -653,7 +595,7 @@
 
       <section class="data-panel river-region-panel" aria-labelledby="bio-regions-heading">
         <h2 id="bio-regions-heading">HRBMP River Regions</h2>
-        <p>Battery (downstream) to Albany (upstream). Shade shows biological record counts across the full catalog; regions have equal widths.</p>
+        <p>Shade indicates the number of biological records by region across the full catalog.</p>
         <div class="river-region-diagram" id="bio-region-reference" tabindex="0" role="region" aria-label="Horizontal Hudson River region diagram; scroll horizontally to see all regions on smaller screens"></div>
       </section>
     </section>
@@ -677,24 +619,25 @@
               <a href="https://you.stonybrook.edu/hrbmp/files/2024/02/HRBMP_DataSharingPolicy-f253c4f473adf36f.pdf" target="_blank" rel="noopener">Click here for the HRBMP Data Sharing Policy</a>.
             </p>
             <ul class="policy-summary">
-              <li>Detailed HRBMP data requests are reviewed by the data management team before release.</li>
-              <li>Requestors must describe the intended use, project members, requested data, and data use plan.</li>
-              <li>The request cannot be submitted until the policy consent checkbox below is checked.</li>
+              <li>HRBMP data requests are reviewed by the data management team before fulfillment.</li>
+              <li>Requesters must describe the intended use, project members, requested data, and data use plan.</li>
+              <li>Check the policy consent box below to submit the request.</li>
             </ul>
           </div>
         </div>
+        <p class="form-required-note">Name, email, and policy consent are required.</p>
         <form class="data-request-form" onsubmit="return false">
           <label>
-            Name
-            <input id="data-request-name" type="text" autocomplete="name" />
+            Name (required)
+            <input id="data-request-name" type="text" autocomplete="name" required />
           </label>
           <label>
             Title
             <input id="data-request-title" type="text" />
           </label>
           <label>
-            Email
-            <input id="data-request-email" type="email" autocomplete="email" />
+            Email (required)
+            <input id="data-request-email" type="email" autocomplete="email" required />
           </label>
           <label>
             Phone
@@ -736,7 +679,7 @@
           </label>
           <label class="full-span policy-acknowledgment">
             <input id="data-request-policy-acknowledgment" type="checkbox" required />
-            <span>I have read, understand, and agree to follow the HRBMP Data Sharing Policy. I understand that the data management team will review this request under that policy before any detailed data are released.</span>
+            <span><strong>Required:</strong> I have read, understand, and agree to follow the HRBMP Data Sharing Policy. I understand that the data management team will review this request under that policy before any detailed data are released.</span>
           </label>
           <button id="data-request-submit" type="button" class="primary-button" disabled aria-disabled="true">Submit Data Request</button>
         </form>
@@ -753,35 +696,37 @@
         </div>
         <div class="control-row">
           <label>
-            Year from
+            Year Start
             <select id="env-year-start"></select>
           </label>
           <label>
-            Year to
+            Year End
             <select id="env-year-end"></select>
           </label>
           <label>
-            Month from
+            Month Start
             <select id="env-month-start"></select>
           </label>
           <label>
-            Month to
+            Month End
             <select id="env-month-end"></select>
           </label>
           <label>
-            Day from
+            Day Start
             <select id="env-day-start"></select>
           </label>
           <label>
-            Day to
+            Day End
             <select id="env-day-end"></select>
           </label>
           <label>
             Variable
             <select id="env-variable"></select>
           </label>
-          <label>Monitoring Program<select id="env-program"></select></label>
+          <label>Survey<select id="env-program"></select></label>
           <label>Region<select id="env-region"></select></label>
+          <label>River Distance Start<select id="env-river-mile-start"></select></label>
+          <label>River Distance End<select id="env-river-mile-end"></select></label>
           <label>Sample<select id="env-sample"></select></label>
           <button type="button" class="secondary-button filter-action" data-clear-database="environmental" title="Clear filters" aria-label="Clear environmental filters"><i data-lucide="rotate-ccw" aria-hidden="true"></i><span>Clear filters</span></button>
           <button type="button" class="secondary-button filter-action" data-refresh-archive title="Refresh availability" aria-label="Refresh availability"><i data-lucide="refresh-cw" aria-hidden="true"></i><span>Refresh data</span></button>
@@ -790,35 +735,32 @@
 
       <div class="map-workspace">
         <aside class="layer-panel" aria-label="Environmental map layers">
-          <h2>Layers</h2>
+          <h2>Map Options</h2>
           <label class="map-type-control">
             Map Type
             <select id="env-basemap">
-              <option value="street" selected>Street Map</option>
-              <option value="light">Light Reference</option>
+              <option value="street" selected>Streets</option>
+              <option value="light">Light Gray Canvas</option>
               <option value="topographic">Topographic</option>
-              <option value="satellite">ArcGIS Satellite Imagery</option>
+              <option value="satellite">Imagery</option>
             </select>
           </label>
-          <h3 class="layer-subheading">GIS Layers</h3>
+          <h3 class="layer-subheading">Layers</h3>
           <label class="layer-option">
             <input type="checkbox" id="env-layer-values" checked />
             <span>Environmental Records</span>
           </label>
           <label class="layer-option">
             <input type="checkbox" id="env-layer-regional-totals" checked />
-            <span>Regional Totals</span>
+            <span>Regional Record Totals<small>Records matching the active filters</small></span>
           </label>
           <label class="layer-option">
             <input type="checkbox" id="env-layer-region-reference" checked />
-            <span>HRBMP Region Boundaries</span>
-          </label>
-          <label class="layer-option">
-            <input type="checkbox" id="env-layer-river-centerline" checked />
-            <span>Hudson River Centerline</span>
+            <span>Region Reference Lines</span>
           </label>
 
           <div class="layer-stats" id="env-map-stats"></div>
+          <p class="map-reference-note">Region lines and regional totals are approximate references. Sample locations use catalog coordinates.</p>
         </aside>
 
         <section class="map-panel map-only" aria-label="Hudson River environmental availability map">
@@ -856,7 +798,7 @@
 
       <section class="data-panel river-region-panel" aria-labelledby="env-regions-heading">
         <h2 id="env-regions-heading">HRBMP River Regions</h2>
-        <p>Battery (downstream) to Albany (upstream). Shade shows environmental record counts across the full catalog; regions have equal widths.</p>
+        <p>Shade indicates the number of environmental records by region across the full catalog.</p>
         <div class="river-region-diagram" id="env-region-reference" tabindex="0" role="region" aria-label="Horizontal Hudson River region diagram; scroll horizontally to see all regions on smaller screens"></div>
       </section>
     </section>
@@ -880,24 +822,25 @@
               <a href="https://you.stonybrook.edu/hrbmp/files/2024/02/HRBMP_DataSharingPolicy-f253c4f473adf36f.pdf" target="_blank" rel="noopener">Click here for the HRBMP Data Sharing Policy</a>.
             </p>
             <ul class="policy-summary">
-              <li>Detailed HRBMP data requests are reviewed by the data management team before release.</li>
-              <li>Requestors must describe the intended use, project members, requested data, and data use plan.</li>
-              <li>The request cannot be submitted until the policy consent checkbox below is checked.</li>
+              <li>HRBMP data requests are reviewed by the data management team before fulfillment.</li>
+              <li>Requesters must describe the intended use, project members, requested data, and data use plan.</li>
+              <li>Check the policy consent box below to submit the request.</li>
             </ul>
           </div>
         </div>
+        <p class="form-required-note">Name, email, and policy consent are required.</p>
         <form class="data-request-form" onsubmit="return false">
           <label>
-            Name
-            <input id="env-data-request-name" type="text" autocomplete="name" />
+            Name (required)
+            <input id="env-data-request-name" type="text" autocomplete="name" required />
           </label>
           <label>
             Title
             <input id="env-data-request-title" type="text" />
           </label>
           <label>
-            Email
-            <input id="env-data-request-email" type="email" autocomplete="email" />
+            Email (required)
+            <input id="env-data-request-email" type="email" autocomplete="email" required />
           </label>
           <label>
             Phone
@@ -939,7 +882,7 @@
           </label>
           <label class="full-span policy-acknowledgment">
             <input id="env-data-request-policy-acknowledgment" type="checkbox" required />
-            <span>I have read, understand, and agree to follow the HRBMP Data Sharing Policy. I understand that the data management team will review this request under that policy before any detailed data are released.</span>
+            <span><strong>Required:</strong> I have read, understand, and agree to follow the HRBMP Data Sharing Policy. I understand that the data management team will review this request under that policy before any detailed data are released.</span>
           </label>
           <button id="env-data-request-submit" type="button" class="primary-button" disabled aria-disabled="true">Submit Data Request</button>
         </form>
@@ -950,7 +893,7 @@
     <section class="tab-page" id="sampling-image-catalog" data-tab-page="sampling-image-catalog">
       <div class="page-header with-controls">
         <div>
-          <h1 class="eyebrow">Sampling Image Catalog</h1>
+          <h1 class="eyebrow">Specimen Image Catalog</h1>
           <p data-archive-status aria-live="polite" hidden></p>
         </div>
         <div class="control-row">
@@ -958,16 +901,19 @@
             Species
             <select id="catalog-species"></select>
           </label>
+          <label>Life Stage<select id="catalog-life-stage"></select></label>
           <label>
-            Image type
+            Image Type
             <select id="catalog-type"></select>
           </label>
-          <label>Monitoring Program<select id="catalog-program"></select></label>
+          <label>Survey<select id="catalog-program"></select></label>
           <label>Region<select id="catalog-region"></select></label>
+          <label>River Distance Start<select id="catalog-river-mile-start"></select></label>
+          <label>River Distance End<select id="catalog-river-mile-end"></select></label>
           <label>Sample<select id="catalog-sample"></select></label>
           <label>Availability<select id="catalog-availability"><option value="all">All Statuses</option><option value="available">Available on request</option></select></label>
-          <label>Year From<select id="catalog-year-start"></select></label>
-          <label>Year To<select id="catalog-year-end"></select></label>
+          <label>Year Start<select id="catalog-year-start"></select></label>
+          <label>Year End<select id="catalog-year-end"></select></label>
           <button type="button" class="secondary-button filter-action" data-clear-database="catalog" title="Clear filters" aria-label="Clear image catalog filters"><i data-lucide="rotate-ccw" aria-hidden="true"></i><span>Clear filters</span></button>
           <button type="button" class="secondary-button filter-action" data-refresh-archive title="Refresh availability" aria-label="Refresh image availability"><i data-lucide="refresh-cw" aria-hidden="true"></i><span>Refresh data</span></button>
         </div>
@@ -975,21 +921,21 @@
 
       <div class="map-workspace">
         <aside class="layer-panel" aria-label="Image availability map layers">
-          <h2>Layers</h2>
+          <h2>Map Options</h2>
           <label class="map-type-control">Map Type
             <select id="catalog-basemap">
-              <option value="street" selected>Street Map</option>
-              <option value="light">Light Reference</option>
+              <option value="street" selected>Streets</option>
+              <option value="light">Light Gray Canvas</option>
               <option value="topographic">Topographic</option>
-              <option value="satellite">ArcGIS Satellite Imagery</option>
+              <option value="satellite">Imagery</option>
             </select>
           </label>
-          <h3 class="layer-subheading">GIS Layers</h3>
+          <h3 class="layer-subheading">Layers</h3>
           <label class="layer-option"><input type="checkbox" id="catalog-layer-images" checked /><span>Image Availability</span></label>
           <label class="layer-option"><input type="checkbox" id="catalog-layer-regional-totals" /><span>Regional Image Totals</span></label>
-          <label class="layer-option"><input type="checkbox" id="catalog-layer-region-reference" checked /><span>HRBMP Region Boundaries</span></label>
-          <label class="layer-option"><input type="checkbox" id="catalog-layer-river-centerline" checked /><span>Hudson River Centerline</span></label>
+          <label class="layer-option"><input type="checkbox" id="catalog-layer-region-reference" checked /><span>Region Reference Lines</span></label>
           <div class="layer-stats" id="catalog-map-stats"></div>
+          <p class="map-reference-note">Images without coordinates remain in the table. Region lines and regional totals are approximate references.</p>
         </aside>
         <section class="map-panel" aria-label="Hudson River image availability map">
           <div id="catalog-map" class="gis-map"></div>
@@ -1028,21 +974,21 @@
 
       <section class="data-panel river-region-panel" aria-labelledby="catalog-regions-heading">
         <h2 id="catalog-regions-heading">HRBMP River Regions</h2>
-        <p>Battery (downstream) to Albany (upstream). Shade shows available public image counts across the full catalog; regions have equal widths.</p>
+        <p>Shade indicates the number of available specimen images by region across the full catalog.</p>
         <div class="river-region-diagram" id="catalog-region-reference" tabindex="0" role="region" aria-label="Horizontal Hudson River region diagram; scroll horizontally to see all regions on smaller screens"></div>
       </section>
     </section>
 
     <section class="tab-page" id="educational-materials" data-tab-page="educational-materials">
       <div class="page-header">
-        <p class="eyebrow">Educational Materials</p>
+        <h1 class="eyebrow">Educational Materials</h1>
       </div>
 
       <div class="education-resource-grid">
         <article class="resource-card data-panel">
           <span class="resource-kicker">Curriculum</span>
           <h2>K-12 Curriculum</h2>
-          <p>Grade-band lesson pathways that use Hudson River fish, habitats, maps, and monitoring data for standards-aligned classroom learning.</p>
+          <p>Grade-band lesson pathways that use Hudson River fish, habitats, maps, and monitoring data for classroom investigations.</p>
           <div class="history-source-links">
             <a href="#education-k12-curriculum" data-tab-link="education-k12-curriculum">Open K-12 Curriculum</a>
           </div>
@@ -1168,15 +1114,17 @@
         <details class="education-dropdown" data-curriculum-section="teacher-resources">
           <summary>Teacher Resources</summary>
           <div class="education-panel-body">
-            <p>Planning materials that can be added as downloadable packets as the curriculum matures.</p>
+            <p>Use the printable worksheet and teaching slides with the classroom activities.</p>
             <div class="education-resource-grid">
               <article class="education-resource-item">
-                <h2>Lesson Packet Templates</h2>
-                <p>Space for printable lessons, student worksheets, answer keys, vocabulary lists, and slide decks.</p>
+                <h2>Fish Matching Worksheet</h2>
+                <p>A one-page activity for comparing young fish with adults.</p>
+                <a href="teaching-materials/match-juvenile-to-adult-worksheet.pdf" target="_blank" rel="noopener">Open printable worksheet (PDF)</a>
               </article>
               <article class="education-resource-item">
-                <h2>Standards Alignment</h2>
-                <p>Space for NY P-12 and NGSS-aligned summaries covering practices, ecosystems, Earth systems, and human activity.</p>
+                <h2>Survey Teaching Slides</h2>
+                <p>Background materials and the Hudson River Survey Design Challenge, available as PDF and PowerPoint.</p>
+                <a href="#education-supplementary" data-tab-link="education-supplementary">Open teaching materials</a>
               </article>
             </div>
           </div>
@@ -2378,58 +2326,64 @@
         </div>
       </article>
 
+      <section class="data-panel history-storymap-panel" aria-labelledby="history-storymap-title">
+        <h2 id="history-storymap-title">Timeline</h2>
+        <p>Select a topic below to explore the official HRBMP history StoryMap here, or <a href="https://storymaps.arcgis.com/stories/cae4a5cf107544d9a7deb3aeaef985a2" target="_blank" rel="noopener">open the full StoryMap in a new tab</a>.</p>
+        <iframe id="history-storymap" class="storymap-embed" title="Official HRBMP history StoryMap" src="https://storymaps.arcgis.com/stories/cae4a5cf107544d9a7deb3aeaef985a2#ref-n-WQiqlh" data-storymap-url="https://storymaps.arcgis.com/stories/cae4a5cf107544d9a7deb3aeaef985a2" loading="lazy" allowfullscreen></iframe>
+      </section>
+
       <div class="history-topic-grid">
-        <article class="history-topic-card data-panel" data-history-section="timeline">
+        <article class="history-topic-card data-panel" data-history-section="timeline" data-storymap-node="n-WQiqlh">
           <span class="resource-kicker">StoryMap Section</span>
           <h2>Timeline</h2>
           <p>Explore the major events and long-term sequence that shaped the Hudson River Biological Monitoring Program.</p>
           <div class="history-source-links">
-            <a href="https://storymaps.arcgis.com/stories/cae4a5cf107544d9a7deb3aeaef985a2#n-WQiqlh" target="_blank" rel="noopener">Open Timeline</a>
+            <a href="#education-history" data-history-focus="timeline">Open Timeline</a>
           </div>
         </article>
 
-        <article class="history-topic-card data-panel" data-history-section="important-influencers">
+        <article class="history-topic-card data-panel" data-history-section="important-influencers" data-storymap-node="n-55yGHB">
           <span class="resource-kicker">StoryMap Section</span>
           <h2>Important Influencers</h2>
           <p>People, agencies, institutions, and decisions that influenced the direction of Hudson River monitoring and management.</p>
           <div class="history-source-links">
-            <a href="https://storymaps.arcgis.com/stories/cae4a5cf107544d9a7deb3aeaef985a2#n-55yGHB" target="_blank" rel="noopener">Open Important Influencers</a>
+            <a href="#education-history" data-history-focus="important-influencers">Open Important Influencers</a>
           </div>
         </article>
 
-        <article class="history-topic-card data-panel" data-history-section="legal-battle">
+        <article class="history-topic-card data-panel" data-history-section="legal-battle" data-storymap-node="n-saaeSn">
           <span class="resource-kicker">StoryMap Section</span>
           <h2>Impacts of the Legal Battle</h2>
           <p>How legal and regulatory conflict around Hudson River power plants helped shape monitoring questions, evidence, and program history.</p>
           <div class="history-source-links">
-            <a href="https://storymaps.arcgis.com/stories/cae4a5cf107544d9a7deb3aeaef985a2#n-saaeSn" target="_blank" rel="noopener">Open Legal Battle</a>
+            <a href="#education-history" data-history-focus="legal-battle">Open Legal Battle</a>
           </div>
         </article>
 
-        <article class="history-topic-card data-panel" data-history-section="the-hrbmp">
+        <article class="history-topic-card data-panel" data-history-section="the-hrbmp" data-storymap-node="n-4JkUCm">
           <span class="resource-kicker">StoryMap Section</span>
           <h2>The HRBMP</h2>
           <p>An overview of the monitoring program itself, including its purpose, survey context, and role in understanding Hudson River fisheries.</p>
           <div class="history-source-links">
-            <a href="https://storymaps.arcgis.com/stories/cae4a5cf107544d9a7deb3aeaef985a2#n-4JkUCm" target="_blank" rel="noopener">Open The HRBMP</a>
+            <a href="#education-history" data-history-focus="the-hrbmp">Open The HRBMP</a>
           </div>
         </article>
 
-        <article class="history-topic-card data-panel" data-history-section="hudson-river-today">
+        <article class="history-topic-card data-panel" data-history-section="hudson-river-today" data-storymap-node="n-4aVOV0">
           <span class="resource-kicker">StoryMap Section</span>
           <h2>The Hudson River Today</h2>
           <p>Current river conditions, ecological context, and why long-term information remains important for the Hudson River Estuary.</p>
           <div class="history-source-links">
-            <a href="https://storymaps.arcgis.com/stories/cae4a5cf107544d9a7deb3aeaef985a2#n-4aVOV0" target="_blank" rel="noopener">Open Hudson River Today</a>
+            <a href="#education-history" data-history-focus="hudson-river-today">Open Hudson River Today</a>
           </div>
         </article>
 
-        <article class="history-topic-card data-panel" data-history-section="stony-brook-goals">
+        <article class="history-topic-card data-panel" data-history-section="stony-brook-goals" data-storymap-node="n-a7ZO03">
           <span class="resource-kicker">StoryMap Section</span>
           <h2>Stony Brook University's Goals</h2>
           <p>How Stony Brook University frames future work around program documentation, data access, education, and long-term scientific value.</p>
           <div class="history-source-links">
-            <a href="https://storymaps.arcgis.com/stories/cae4a5cf107544d9a7deb3aeaef985a2#n-a7ZO03" target="_blank" rel="noopener">Open Stony Brook Goals</a>
+            <a href="#education-history" data-history-focus="stony-brook-goals">Open Stony Brook Goals</a>
           </div>
         </article>
       </div>
@@ -2632,7 +2586,7 @@
 <article class="adult-match-card"><div class="adult-match-photo"><img src="assets/education_activities/adult-striped-bass.png" alt="Adult Striped Bass" loading="lazy" /></div><div class="adult-match-body"><h2>Striped Bass</h2><label for="match-striped-bass">Matching young fish</label><select id="match-striped-bass" name="striped-bass"><option value="">Choose a letter</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option></select><label class="match-reason-label">What features helped you decide?<textarea name="reason-striped-bass" rows="2" placeholder="Look at body shape, fins, eyes, and markings."></textarea></label></div></article>
 <article class="adult-match-card"><div class="adult-match-photo"><img src="assets/education_activities/adult-windowpane-flounder.png" alt="Adult Windowpane Flounder" loading="lazy" /></div><div class="adult-match-body"><h2>Windowpane Flounder</h2><label for="match-windowpane-flounder">Matching young fish</label><select id="match-windowpane-flounder" name="windowpane-flounder"><option value="">Choose a letter</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option></select><label class="match-reason-label">What features helped you decide?<textarea name="reason-windowpane-flounder" rows="2" placeholder="Look at body shape, fins, eyes, and markings."></textarea></label></div></article>
 <article class="adult-match-card"><div class="adult-match-photo"><img src="assets/education_activities/adult-atlantic-tomcod.png" alt="Adult Atlantic Tomcod" loading="lazy" /></div><div class="adult-match-body"><h2>Atlantic Tomcod</h2><label for="match-atlantic-tomcod">Matching young fish</label><select id="match-atlantic-tomcod" name="atlantic-tomcod"><option value="">Choose a letter</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option></select><label class="match-reason-label">What features helped you decide?<textarea name="reason-atlantic-tomcod" rows="2" placeholder="Look at body shape, fins, eyes, and markings."></textarea></label></div></article>
-<article class="adult-match-card"><div class="adult-match-photo"><img src="assets/education_activities/adult-white-catfish.png" alt="Adult White Catfish" loading="lazy" /></div><div class="adult-match-body"><h2>White Catfish</h2><label for="match-white-catfish">Matching young fish</label><select id="match-white-catfish" name="white-catfish"><option value="">Choose a letter</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option></select><label class="match-reason-label">What features helped you decide?<textarea name="reason-white-catfish" rows="2" placeholder="Look at body shape, fins, eyes, and markings."></textarea></label></div></article></div><div class="activity-actions matching-actions"><button type="submit">Compare my matches</button><button type="button" data-print-activity>Print worksheet</button><button type="reset" class="activity-button-secondary">Start over</button></div><p id="matching-status" role="status"></p></form>
+<article class="adult-match-card"><div class="adult-match-photo"><img src="assets/education_activities/adult-white-catfish.png" alt="Adult White Catfish" loading="lazy" /></div><div class="adult-match-body"><h2>White Catfish</h2><label for="match-white-catfish">Matching young fish</label><select id="match-white-catfish" name="white-catfish"><option value="">Choose a letter</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option></select><label class="match-reason-label">What features helped you decide?<textarea name="reason-white-catfish" rows="2" placeholder="Look at body shape, fins, eyes, and markings."></textarea></label></div></article></div><div class="activity-actions matching-actions"><button type="submit">Compare my matches</button><a class="activity-button-link activity-button-secondary" href="teaching-materials/match-juvenile-to-adult-worksheet.pdf" target="_blank" rel="noopener">Print worksheet (PDF)</a><a class="activity-button-link activity-button-secondary" href="teaching-materials/match-juvenile-to-adult-worksheet.docx" download>Download Word worksheet</a><button type="reset" class="activity-button-secondary">Start over</button></div><p id="matching-status" role="status"></p></form>
       <section id="matching-review" class="activity-panel" hidden aria-labelledby="matching-review-title"><h2 id="matching-review-title" tabindex="-1">Your matches, side by side</h2><p>Discuss which features support each match and which features change as fish grow.</p><div id="matching-comparisons"></div></section>
       <dialog id="activity-image-dialog" class="activity-image-dialog" aria-labelledby="activity-image-title"><button type="button" id="activity-image-close" aria-label="Close enlarged image">Close &times;</button><h2 id="activity-image-title"></h2><img id="activity-image-large" alt="" /></dialog>
     </section>
@@ -2712,48 +2666,12 @@
     <section class="tab-page" id="education-current-research" data-tab-page="education-current-research">
       <div class="page-header"><h1>Current Research</h1></div>
       <div class="research-project-grid" id="current-projects">
-        <article class="data-panel research-project-card" id="project-historical-pfas" data-project-date="2026-06-01">
-          <header class="research-project-heading">
-            <p class="research-period">June 2026–2028</p>
-            <h2>Tracking Forty Years of PFAS Prevalence in The Hudson River Estuary</h2>
-          </header>
-          <p class="research-agency"><strong>Funding agency:</strong> National Oceanic and Atmospheric Administration (NOAA), through New York Sea Grant.</p>
-          <p class="research-team"><strong>PI:</strong> Oliver Shipley <span aria-hidden="true">·</span> <strong>Co-PIs:</strong> Lokesh Padhye and Yong Chen</p>
-          <div class="research-objectives">
-            <p><strong>Objectives</strong></p>
-            <ul>
-            <li>Reconstruct four decades of PFAS exposure using archived striped bass scales.</li>
-            <li>Identify historical and emerging contaminant patterns to inform fisheries and consumption-advisory research.</li>
-            </ul>
-          </div>
-          <div class="history-source-links">
-            <a href="https://nyseagrant.org/articles/23910/nysg-research-pr-1-5-m-awarded-for-sg-research-on-ny-s-coastal-environment-economies-and-communities-june-26" target="_blank" rel="noopener">Project and funding</a>
-          </div>
-        </article>
-        <article class="data-panel research-project-card" id="project-native-invasive-habitats" data-project-date="2026-06-01">
-          <header class="research-project-heading">
-            <p class="research-period">June 2026–2028</p>
-            <h2>Quantifying Spatial-Temporal Dynamics of Suitable Habitats for Key Native and Invasive Fish Species in A Changing Hudson River Estuary to Inform Management</h2>
-          </header>
-          <p class="research-agency"><strong>Funding agency:</strong> National Oceanic and Atmospheric Administration (NOAA), through New York Sea Grant.</p>
-          <p class="research-team"><strong>PI:</strong> Yunzhou Li <span aria-hidden="true">·</span> <strong>Co-PI:</strong> Yong Chen</p>
-          <div class="research-objectives">
-            <p><strong>Objectives</strong></p>
-            <ul>
-            <li>Quantify habitat use and interactions among native and invasive fish species.</li>
-            <li>Identify environmental drivers and model changes in habitat suitability across the estuary.</li>
-            </ul>
-          </div>
-          <div class="history-source-links">
-            <a href="https://nyseagrant.org/articles/23910/nysg-research-pr-1-5-m-awarded-for-sg-research-on-ny-s-coastal-environment-economies-and-communities-june-26" target="_blank" rel="noopener">Project and funding</a>
-          </div>
-        </article>
         <article class="data-panel research-project-card" id="project-fish-digital-archive" data-project-date="2026-05-01">
           <header class="research-project-heading">
             <p class="research-period">2026–2027</p>
             <h2>Developing the Hudson River Fish Digital Archive: A 50-Million-Specimen Legacy for the Anthropocene</h2>
           </header>
-          <p class="research-agency"><strong>Funding agency:</strong> Stony Brook University, President’s Fast Impact Fund.</p>
+          <p class="research-agency"><strong>Funding agency:</strong> Stony Brook University, President’s Fast Impact Fund</p>
           <p class="research-team"><strong>PI:</strong> Yong Chen <span aria-hidden="true">·</span> <strong>Co-PI:</strong> Oliver Shipley</p>
           <div class="research-objectives">
             <p><strong>Objectives</strong></p>
@@ -2766,12 +2684,48 @@
             <a href="https://you.stonybrook.edu/somas/2026/05/01/april-2026-news-and-press-from-somas/" target="_blank" rel="noopener">Award announcement</a>
           </div>
         </article>
+        <article class="data-panel research-project-card" id="project-native-invasive-habitats" data-project-date="2026-06-01">
+          <header class="research-project-heading">
+            <p class="research-period">June 2026–2028</p>
+            <h2>Quantifying Spatial-Temporal Dynamics of Suitable Habitats for Key Native and Invasive Fish Species in A Changing Hudson River Estuary to Inform Management</h2>
+          </header>
+          <p class="research-agency"><strong>Funding agency:</strong> New York Sea Grant</p>
+          <p class="research-team"><strong>PI:</strong> Yunzhou Li <span aria-hidden="true">·</span> <strong>Co-PI:</strong> Yong Chen</p>
+          <div class="research-objectives">
+            <p><strong>Objectives</strong></p>
+            <ul>
+            <li>Quantify habitat use and interactions among native and invasive fish species.</li>
+            <li>Identify environmental drivers and model changes in habitat suitability across the estuary.</li>
+            </ul>
+          </div>
+          <div class="history-source-links">
+            <a href="https://nyseagrant.org/articles/23910/nysg-research-pr-1-5-m-awarded-for-sg-research-on-ny-s-coastal-environment-economies-and-communities-june-26" target="_blank" rel="noopener">Project and funding</a>
+          </div>
+        </article>
+        <article class="data-panel research-project-card" id="project-historical-pfas" data-project-date="2026-06-01">
+          <header class="research-project-heading">
+            <p class="research-period">June 2026–2028</p>
+            <h2>Tracking Forty Years of PFAS Prevalence in The Hudson River Estuary</h2>
+          </header>
+          <p class="research-agency"><strong>Funding agency:</strong> New York Sea Grant</p>
+          <p class="research-team"><strong>PI:</strong> Oliver Shipley <span aria-hidden="true">·</span> <strong>Co-PIs:</strong> Lokesh Padhye and Yong Chen</p>
+          <div class="research-objectives">
+            <p><strong>Objectives</strong></p>
+            <ul>
+            <li>Reconstruct four decades of PFAS (per- and polyfluoroalkyl substances) exposure using archived Striped Bass scales.</li>
+            <li>Identify historical and emerging contaminant patterns to inform fisheries and consumption-advisory research.</li>
+            </ul>
+          </div>
+          <div class="history-source-links">
+            <a href="https://nyseagrant.org/articles/23910/nysg-research-pr-1-5-m-awarded-for-sg-research-on-ny-s-coastal-environment-economies-and-communities-june-26" target="_blank" rel="noopener">Project and funding</a>
+          </div>
+        </article>
         <article class="data-panel research-project-card" id="project-fjs-calibration" data-project-date="2026-02-01">
           <header class="research-project-heading">
             <p class="research-period">February–December 2026</p>
             <h2>Evaluating and calibrating Fall Juvenile Survey data for spatiotemporal consistency and data sharing</h2>
           </header>
-          <p class="research-agency"><strong>Funding agency:</strong> Hudson River Foundation.</p>
+          <p class="research-agency"><strong>Funding agency:</strong> Hudson River Foundation</p>
           <p class="research-team"><strong>PI:</strong> Yong Chen</p>
           <div class="research-objectives">
             <p><strong>Objectives</strong></p>
@@ -2789,7 +2743,7 @@
             <p class="research-period">2025 seed award</p>
             <h2>Micro and nanoplastics entry into the Hudson River planktonic food web: Historical revelations from a long-term environmental monitoring program</h2>
           </header>
-          <p class="research-agency"><strong>Funding agency:</strong> Stony Brook University, Office for Research and Innovation Seed Grant Program.</p>
+          <p class="research-agency"><strong>Funding agency:</strong> Stony Brook University, Office for Research and Innovation Seed Grant Program</p>
           <p class="research-team"><strong>PI:</strong> Luis Medina</p>
           <div class="research-objectives">
             <p><strong>Objectives</strong></p>
@@ -2800,7 +2754,6 @@
           </div>
           <div class="history-source-links">
             <a href="https://you.stonybrook.edu/somas/2025/08/01/august-2025-news-and-press-from-somas/" target="_blank" rel="noopener">Award announcement</a>
-            <a href="https://www.stonybrook.edu/proposal-development/funding-opportunities/ori-seed-grant-program/ori-seed-grant-awardees.html" target="_blank" rel="noopener">Seed award record</a>
           </div>
         </article>
         <article class="data-panel research-project-card" id="project-isotope-archive" data-project-date="2025-01-01">
@@ -2808,7 +2761,7 @@
             <p class="research-period">January 2025–December 2026</p>
             <h2>Assessing ecosystem responses of the Hudson River Estuary, New York, to historical climate change through compound-specific isotope analysis and archival collections accessibility</h2>
           </header>
-          <p class="research-agency"><strong>Funding agency:</strong> Stony Brook University, OVPR Seed Grant Program.</p>
+          <p class="research-agency"><strong>Funding agency:</strong> Stony Brook University, OVPR Seed Grant Program</p>
           <p class="research-team"><strong>PI:</strong> Oliver Shipley <span aria-hidden="true">·</span> <strong>Co-PIs:</strong> Yong Chen and Greg Henkes</p>
           <div class="research-objectives">
             <p><strong>Objectives</strong></p>
@@ -2826,7 +2779,7 @@
             <p class="research-period">2025–2026</p>
             <h2>Heavy Metal Monitoring and Contaminant Mapping in Long Island and the Lower Hudson Valley</h2>
           </header>
-          <p class="research-agency"><strong>Funding agency:</strong> Stony Brook Medicine Seed Funding.</p>
+          <p class="research-agency"><strong>Funding agency:</strong> Stony Brook Medicine Seed Funding</p>
           <p class="research-team"><strong>PI:</strong> Yong Chen</p>
           <div class="research-objectives">
             <p><strong>Objectives</strong></p>
@@ -2841,8 +2794,9 @@
             <p class="research-period">Resumed June 2023</p>
             <h2>Hudson River Fall Juvenile Survey</h2>
           </header>
-          <p class="research-agency"><strong>Funding agency:</strong> 2023–2024: NYS Department of Environmental Conservation (NYSDEC). 2025: Hudson River Foundation / HREMP.</p>
+          <p class="research-agency"><strong>Funding agency:</strong> 2023–2024: New York State Department of Environmental Conservation (NYSDEC). 2025: Hudson River Foundation / HREMP</p>
           <p class="research-team"><strong>PI:</strong> Yong Chen</p>
+          <p class="research-team"><strong>Project partner:</strong> Normandeau Associates</p>
           <div class="research-objectives">
             <p><strong>Objectives</strong></p>
             <ul>
@@ -2852,7 +2806,6 @@
           </div>
           <div class="history-source-links">
             <a href="https://www.normandeau.com/legacy-project-leads-to-continued-surveying-on-the-hudson-river/" target="_blank" rel="noopener">Funding history</a>
-            <a href="https://dec.ny.gov/nature/animals-fish-plants/hudson-delaware-marine-fisheries/hudson-river-fish-community-and-ecosystem-monitoring" target="_blank" rel="noopener">Survey restart</a>
           </div>
         </article>
       </div>
@@ -2866,7 +2819,7 @@
             <p class="research-period">June 2024–May 2026</p>
             <h2>Developing an End-To-End Ecosystem Model to Inform Management of the Hudson River and New York Bight Ecosystem</h2>
           </header>
-          <p class="research-agency"><strong>Funding agency:</strong> National Oceanic and Atmospheric Administration (NOAA), through New York Sea Grant.</p>
+          <p class="research-agency"><strong>Funding agency:</strong> New York Sea Grant</p>
           <p class="research-team"><strong>PI:</strong> Yong Chen</p>
           <div class="research-objectives">
             <p><strong>Objectives</strong></p>
@@ -2877,7 +2830,6 @@
           </div>
           <div class="history-source-links">
             <a href="https://www.nyseagrant.org/articles/23761/nysg-research-pr-2-15m-for-sea-grant-research-on-ny-s-coastal-environment-economies-and-communities-jan-25" target="_blank" rel="noopener">Project and funding</a>
-            <a href="https://you.stonybrook.edu/somas/2024/08/30/august-2024-news-and-press-from-somas/" target="_blank" rel="noopener">Award dates</a>
           </div>
         </article>
         <article class="data-panel research-project-card" id="project-american-shad" data-project-date="2022-02-02">
@@ -2885,18 +2837,17 @@
             <p class="research-period">2022 award</p>
             <h2>Evaluating the Changing Biogeography of American Shad in a Changing Hudson River Ecosystem</h2>
           </header>
-          <p class="research-agency"><strong>Funding agency:</strong> National Oceanic and Atmospheric Administration (NOAA), through New York Sea Grant.</p>
+          <p class="research-agency"><strong>Funding agency:</strong> New York Sea Grant</p>
           <p class="research-team"><strong>PI:</strong> Yong Chen</p>
           <div class="research-objectives">
             <p><strong>Objectives</strong></p>
             <ul>
-            <li>Evaluate changes in shad abundance, distribution, and environmental habitat conditions.</li>
+            <li>Evaluate changes in American Shad abundance, distribution, and habitat conditions.</li>
             <li>Assess factors limiting recovery, including fishing pressure outside the Hudson River.</li>
             </ul>
           </div>
           <div class="history-source-links">
             <a href="https://news.stonybrook.edu/homespotlight/four-somas-research-projects-receive-funding-from-new-york-sea-grant/" target="_blank" rel="noopener">Award announcement</a>
-            <a href="https://nyseagrant.org/articles/r/23608" target="_blank" rel="noopener">Project record</a>
           </div>
         </article>
         <article class="data-panel research-project-card" id="project-hrbmp-metadata">
@@ -2904,7 +2855,7 @@
             <p class="research-period">Earlier HREMP project</p>
             <h2>Development of comprehensive metadata records to facilitate historical HRBMP data sharing and collaborative research</h2>
           </header>
-          <p class="research-agency"><strong>Funding agency:</strong> Hudson River Foundation.</p>
+          <p class="research-agency"><strong>Funding agency:</strong> Hudson River Foundation</p>
           <p class="research-team"><strong>PI:</strong> Yong Chen</p>
           <div class="research-objectives">
             <p><strong>Objectives</strong></p>
@@ -2922,7 +2873,7 @@
             <p class="research-period">Earlier HREMP project</p>
             <h2>Evaluating and calibrating Long River Survey data for spatio-temporal consistency and data sharing</h2>
           </header>
-          <p class="research-agency"><strong>Funding agency:</strong> Hudson River Foundation.</p>
+          <p class="research-agency"><strong>Funding agency:</strong> Hudson River Foundation</p>
           <p class="research-team"><strong>PI:</strong> Yong Chen</p>
           <div class="research-objectives">
             <p><strong>Objectives</strong></p>
@@ -2933,7 +2884,6 @@
           </div>
           <div class="history-source-links">
             <a href="https://hudsonriver.org/article/hudson-river-ecosystem-monitoring-project-hremp/" target="_blank" rel="noopener">Foundation project record</a>
-            <a href="https://doi.org/10.3389/fmars.2023.1237549" target="_blank" rel="noopener">Published method</a>
           </div>
         </article>
       </div>
@@ -2964,8 +2914,9 @@
           <article class="publication-card data-panel" id="publication-monitoring-stops" data-publication-status="under-review">
             <div class="publication-body">
               <p class="publication-context">Under review</p>
-              <h3>When monitoring stops: environmental risks after industrial closure</h3>
+              <h3>Governing ecological monitoring after industrial closure in estuaries and coastal waters</h3>
               <p class="publication-authors">Chen, Y., Rokosz, K., Arsenault, S., Yin, J., Yang, X., Praisner, S., Li, Y., &amp; Li, C.</p>
+              <p class="publication-journal"><em>Marine Policy</em> · Under review</p>
             </div>
           </article>
         </div>
@@ -2975,10 +2926,9 @@
         <div class="publication-list">
           <article class="publication-card data-panel" data-publication-date="2026-11-03">
             <div class="publication-body">
-              <p class="publication-context">Related monitoring framework</p>
               <h3>Environmental Monitoring as Intelligent Infrastructure: An Engineering Framework for Adaptive Environmental Management</h3>
               <p class="publication-authors">Chen, Y., Arsenault, S., Rokosz, K., &amp; Costigan, A.</p>
-              <p class="publication-journal"><em>Engineering</em>, advance online publication.</p>
+              <p class="publication-journal"><em>Engineering</em>, in press, corrected proof.</p>
               <a href="https://doi.org/10.1016/j.eng.2026.09.007" target="_blank" rel="noopener">https://doi.org/10.1016/j.eng.2026.09.007</a>
             </div>
           </article>
@@ -2995,7 +2945,7 @@
           <article class="publication-card data-panel" data-publication-date="2026-06">
             <div class="publication-body">
               <h3>Spatio-temporal shifts in the habitat suitability of Atlantic tomcod in its southernmost extent of distribution</h3>
-              <p class="publication-authors">Nguyen, T. A. &amp; Chen, Y.</p>
+              <p class="publication-authors">Nguyen, T. A., &amp; Chen, Y.</p>
               <p class="publication-journal"><em>Global Ecology and Conservation</em>, 67, e04187.</p>
               <a href="https://doi.org/10.1016/j.gecco.2026.e04187" target="_blank" rel="noopener">https://doi.org/10.1016/j.gecco.2026.e04187</a>
             </div>
@@ -3004,7 +2954,7 @@
           <article class="publication-card data-panel" data-publication-date="2026-03">
             <div class="publication-body">
               <h3>Cumulative temperature exposure as a driver of striped bass early growth in a changing thermal habitat</h3>
-              <p class="publication-authors">Praisner, S. E. &amp; Chen, Y.</p>
+              <p class="publication-authors">Praisner, S. E., &amp; Chen, Y.</p>
               <p class="publication-journal"><em>Environmental Biology of Fishes</em>, 109(1), 14.</p>
               <a href="https://doi.org/10.1007/s10641-025-01766-9" target="_blank" rel="noopener">https://doi.org/10.1007/s10641-025-01766-9</a>
             </div>
@@ -3075,7 +3025,7 @@
           <article class="publication-card data-panel" data-publication-date="2024-10-01">
             <div class="publication-body">
               <h3>Shifting spawning phenology in Hudson River American Shad</h3>
-              <p class="publication-authors">Chang, H.-Y. &amp; Chen, Y.</p>
+              <p class="publication-authors">Chang, H.-Y., &amp; Chen, Y.</p>
               <p class="publication-journal"><em>Marine and Coastal Fisheries</em>, 16(5), e10312.</p>
               <a href="https://doi.org/10.1002/mcf2.10312" target="_blank" rel="noopener">https://doi.org/10.1002/mcf2.10312</a>
             </div>
@@ -3914,12 +3864,13 @@
 
     <section class="tab-page" id="issue-report" data-tab-page="issue-report">
       <div class="page-header">
-        <p class="eyebrow">Issue Report</p>
+        <h1 class="eyebrow">Issue Report</h1>
       </div>
 
       <div class="issue-layout">
         <section class="data-panel issue-panel">
-          <h2>Submit A Report</h2>
+          <h2>Report an Issue</h2>
+          <p>Prepare an email draft for the data management team. You can review it before sending.</p>
           <form class="issue-form" onsubmit="return false">
             <label>
               Report Type
@@ -3946,7 +3897,7 @@
                 <option>Biological Data Request</option>
                 <option>Environmental Data Availability</option>
                 <option>Environmental Data Request</option>
-                <option>Sampling Image Catalog</option>
+                <option>Specimen Image Catalog</option>
                 <option>Educational Materials</option>
                 <option>Research - Current Research</option>
                 <option>Research - Previous Research</option>
@@ -3966,27 +3917,33 @@
               <input id="issue-email" name="email" type="email" autocomplete="email" />
             </label>
             <label>
-              Subject
-              <input id="issue-subject" name="subject" type="text" />
+              Subject (required)
+              <input id="issue-subject" name="subject" type="text" required />
             </label>
             <label class="full-span">
-              Message
-              <textarea id="issue-message" name="message" rows="7"></textarea>
+              Message (required)
+              <textarea id="issue-message" name="message" rows="7" required></textarea>
             </label>
-            <button type="button" class="primary-button">Submit report</button>
+            <button id="issue-prepare-report" type="button" class="primary-button">Prepare email report</button>
           </form>
+          <p id="issue-status" class="demo-request-status" role="status" aria-live="polite"></p>
+          <div id="issue-draft-actions" hidden>
+            <a id="issue-email-draft" class="secondary-button link-button" href="mailto:chengxue.li@stonybrook.edu">Open email draft</a>
+            <a id="issue-download-report" class="secondary-button link-button" download="hrbmp-issue-report.txt">Download report</a>
+          </div>
         </section>
       </div>
     </section>
 
     <section class="tab-page" id="user-login" data-tab-page="user-login">
       <div class="page-header">
-        <p class="eyebrow">User Login</p>
+        <h1 class="eyebrow">User Login</h1>
       </div>
 
       <div class="login-layout single-column">
         <section class="data-panel login-panel" aria-label="User login form">
-          <h2>Sign In</h2>
+          <h2>Staff Sign In</h2>
+          <p>No account is needed to browse the catalog or submit a data request. Sign-in is for authorized request-review staff.</p>
           <form class="login-form" onsubmit="return false">
             <label>
               Email
@@ -4060,7 +4017,7 @@
 
     <section class="tab-page" id="team-contact" data-tab-page="team-contact">
       <div class="page-header">
-        <p class="eyebrow">Team / Contact</p>
+        <h1 class="eyebrow">Team / Contact</h1>
       </div>
 
       <div class="org-tree" aria-label="HRBMP database team hierarchy">
@@ -4243,7 +4200,7 @@
 
   <footer class="site-footer">
     <span>Hudson River Biological Monitoring Program Data Portal</span>
-    <span>Integrated Biological, Environmental, And Image Data Resources.</span>
+    <span>Integrated Biological, Environmental, and Image Data Resources</span>
   </footer>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -4251,9 +4208,9 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
   <script src="config.js"></script>
-  <script src="archive.js?v=1.2.7"></script>
+  <script src="archive.js?v=1.2.7-review"></script>
   <script src="archive-cache.js?v=1.2.7"></script>
-  <script src="app.js?v=1.2.7"></script>
+  <script src="app.js?v=1.2.7-readiness"></script>
   <script src="education-activities.js?v=1.2.7"></script>
 </body>
 </html>

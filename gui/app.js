@@ -97,7 +97,7 @@ const HUDSON_BOUNDS = [
 const DEFAULT_BASEMAP = 'street';
 const MAP_BASEMAPS = {
   street: {
-    label: 'Street Map',
+    label: 'Streets',
     url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
     options: {
       maxZoom: 19,
@@ -105,12 +105,11 @@ const MAP_BASEMAPS = {
     }
   },
   light: {
-    label: 'Light Reference',
-    url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+    label: 'Light Gray Canvas',
+    url: 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',
     options: {
-      maxZoom: 19,
-      className: 'light-reference-tiles',
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'
+      maxZoom: 16,
+      attribution: 'Tiles &copy; Esri, HERE, Garmin, &copy; OpenStreetMap contributors, and the GIS user community'
     }
   },
   topographic: {
@@ -122,7 +121,7 @@ const MAP_BASEMAPS = {
     }
   },
   satellite: {
-    label: 'ArcGIS Satellite Imagery',
+    label: 'Imagery',
     url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
     options: {
       maxZoom: 19,
@@ -132,19 +131,19 @@ const MAP_BASEMAPS = {
 };
 
 const HRBMP_REGIONS = [
-  { number: 0, name: 'Battery', code: 'BT', river_mile_range: '0-11', min_river_mile: 0, max_river_mile: 11, latitude: 40.62, longitude: -74.03 },
-  { number: 1, name: 'Yonkers', code: 'YK', river_mile_range: '12-23', min_river_mile: 12, max_river_mile: 23, latitude: 40.9, longitude: -73.9 },
-  { number: 2, name: 'Tappan Zee', code: 'TZ', river_mile_range: '24-33', min_river_mile: 24, max_river_mile: 33, latitude: 41.06, longitude: -73.9 },
-  { number: 3, name: 'Croton-Haverstraw', code: 'CH', river_mile_range: '34-38', min_river_mile: 34, max_river_mile: 38, latitude: 41.2, longitude: -73.91 },
-  { number: 4, name: 'Indian Point', code: 'IP', river_mile_range: '39-46', min_river_mile: 39, max_river_mile: 46, latitude: 41.3, longitude: -73.95 },
-  { number: 5, name: 'West Point', code: 'WP', river_mile_range: '47-55', min_river_mile: 47, max_river_mile: 55, latitude: 41.4, longitude: -73.96 },
-  { number: 6, name: 'Cornwall', code: 'CW', river_mile_range: '56-61', min_river_mile: 56, max_river_mile: 61, latitude: 41.47, longitude: -74.0 },
-  { number: 7, name: 'Poughkeepsie', code: 'PK', river_mile_range: '62-76', min_river_mile: 62, max_river_mile: 76, latitude: 41.67, longitude: -73.94 },
-  { number: 8, name: 'Hyde Park', code: 'HP', river_mile_range: '77-85', min_river_mile: 77, max_river_mile: 85, latitude: 41.82, longitude: -73.95 },
-  { number: 9, name: 'Kingston', code: 'KG', river_mile_range: '86-93', min_river_mile: 86, max_river_mile: 93, latitude: 41.93, longitude: -73.96 },
-  { number: 10, name: 'Saugerties', code: 'SG', river_mile_range: '94-106', min_river_mile: 94, max_river_mile: 106, latitude: 42.07, longitude: -73.93 },
-  { number: 11, name: 'Catskill', code: 'CS', river_mile_range: '107-124', min_river_mile: 107, max_river_mile: 124, latitude: 42.22, longitude: -73.86 },
-  { number: 12, name: 'Albany', code: 'AL', river_mile_range: '125-152', min_river_mile: 125, max_river_mile: 152, latitude: 42.58, longitude: -73.75 }
+  { number: 0, name: 'Battery', code: 'BT', river_mile_range: '0–11', min_river_mile: 0, max_river_mile: 11, latitude: 40.62, longitude: -74.03 },
+  { number: 1, name: 'Yonkers', code: 'YK', river_mile_range: '12–23', min_river_mile: 12, max_river_mile: 23, latitude: 40.9, longitude: -73.9 },
+  { number: 2, name: 'Tappan Zee', code: 'TZ', river_mile_range: '24–33', min_river_mile: 24, max_river_mile: 33, latitude: 41.06, longitude: -73.9 },
+  { number: 3, name: 'Croton-Haverstraw', code: 'CH', river_mile_range: '34–38', min_river_mile: 34, max_river_mile: 38, latitude: 41.2, longitude: -73.91 },
+  { number: 4, name: 'Indian Point', code: 'IP', river_mile_range: '39–46', min_river_mile: 39, max_river_mile: 46, latitude: 41.3, longitude: -73.95 },
+  { number: 5, name: 'West Point', code: 'WP', river_mile_range: '47–55', min_river_mile: 47, max_river_mile: 55, latitude: 41.4, longitude: -73.96 },
+  { number: 6, name: 'Cornwall', code: 'CW', river_mile_range: '56–61', min_river_mile: 56, max_river_mile: 61, latitude: 41.47, longitude: -74.0 },
+  { number: 7, name: 'Poughkeepsie', code: 'PK', river_mile_range: '62–76', min_river_mile: 62, max_river_mile: 76, latitude: 41.67, longitude: -73.94 },
+  { number: 8, name: 'Hyde Park', code: 'HP', river_mile_range: '77–85', min_river_mile: 77, max_river_mile: 85, latitude: 41.82, longitude: -73.95 },
+  { number: 9, name: 'Kingston', code: 'KG', river_mile_range: '86–93', min_river_mile: 86, max_river_mile: 93, latitude: 41.93, longitude: -73.96 },
+  { number: 10, name: 'Saugerties', code: 'SG', river_mile_range: '94–106', min_river_mile: 94, max_river_mile: 106, latitude: 42.07, longitude: -73.93 },
+  { number: 11, name: 'Catskill', code: 'CS', river_mile_range: '107–124', min_river_mile: 107, max_river_mile: 124, latitude: 42.22, longitude: -73.86 },
+  { number: 12, name: 'Albany', code: 'AL', river_mile_range: '125–152', min_river_mile: 125, max_river_mile: 152, latitude: 42.58, longitude: -73.75 }
 ];
 
 const HRBMP_REGIONS_BY_NAME = new Map(HRBMP_REGIONS.map((region) => [region.name.toLowerCase(), region]));
@@ -154,7 +153,8 @@ const EMPTY_METADATA = {
   access_levels: [], roles: [], dataset_access_policy: [], dataset_role_permissions: []
 };
 
-const HUDSON_CENTERLINE = [
+// Approximate reference points for region labels/dividers, not a river geometry.
+const HUDSON_REGION_REFERENCE_POINTS = [
   { river_mile: 0, latitude: 40.55, longitude: -74.03 },
   { river_mile: 11, latitude: 40.72, longitude: -74.00 },
   { river_mile: 23, latitude: 40.94, longitude: -73.90 },
@@ -187,29 +187,34 @@ const ENV_VARIABLES = {
   mean_turbidity_ntu: { source: 'hrbmp', label: 'Turbidity', unit: 'NTU', colors: ['#2f6f9f', '#1e8f84', '#bd7a1e'] },
   mean_temperature_c: {
     source: 'hrbmp',
-    label: 'Water Temperature',
-    unit: 'deg C',
+    label: 'Water temperature',
+    unit: '°C',
     colors: ['#2f6f9f', '#1e8f84', '#bd7a1e']
   },
   mean_dissolved_oxygen_mg_l: {
     source: 'hrbmp',
-    label: 'Dissolved Oxygen',
+    label: 'Dissolved oxygen',
     unit: 'mg/L',
     colors: ['#c85b4f', '#bd7a1e', '#1e8f84']
   },
   mean_conductivity_us_cm: {
     source: 'hrbmp',
     label: 'Conductivity',
-    unit: 'uS/cm',
+    unit: 'µS/cm',
     colors: ['#1e8f84', '#2f6f9f', '#6f61a8']
   },
   sampling_depth_m: {
     source: 'hrbmp',
-    label: 'Sampling Depth',
+    label: 'Sampling depth',
     unit: 'm',
     colors: ['#bd7a1e', '#2f6f9f', '#173330']
   }
 };
+
+function environmentalVariableLabel(key) {
+  const variable = ENV_VARIABLES[key];
+  return variable ? `${variable.label}${variable.unit ? ` (${variable.unit})` : ''}` : key;
+}
 
 const KEY_SPECIES_NAMES = [
   'Atlantic tomcod',
@@ -971,16 +976,14 @@ function initTabs() {
 
     window.dispatchEvent(new CustomEvent('hrbmp-tab-change', { detail: { tabId: nextId } }));
 
-    if (document.body.classList.contains('education-reading-page')) {
-      window.requestAnimationFrame(() => {
-        const heading = document.getElementById(nextId)?.querySelector('h1');
-        if (heading) {
-          heading.tabIndex = -1;
-          heading.focus({ preventScroll: true });
-        }
-        window.scrollTo({ top: 0, behavior: 'instant' });
-      });
-    }
+    window.requestAnimationFrame(() => {
+      const heading = document.getElementById(nextId)?.querySelector('h1');
+      if (heading) {
+        heading.tabIndex = -1;
+        heading.focus({ preventScroll: true });
+      }
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    });
   }
 
   const siteSearchForm = document.getElementById('site-search-form');
@@ -1026,6 +1029,7 @@ function initTabs() {
     siteSearchItems.push({
       label: cleanLabel,
       normalizedLabel: normalizeSiteSearchText(cleanLabel),
+      normalizedShortLabel: normalizeSiteSearchText(cleanLabel.split(' - ').at(-1)),
       searchText,
       action
     });
@@ -1050,11 +1054,7 @@ function initTabs() {
     const normalizedQuery = normalizeSiteSearchText(query);
     if (!normalizedQuery) return;
 
-    const queryTokens = normalizedQuery.split(' ').filter(Boolean);
-    const match = siteSearchItems.find((item) => item.normalizedLabel === normalizedQuery)
-      || siteSearchItems.find((item) => item.searchText.startsWith(normalizedQuery))
-      || siteSearchItems.find((item) => item.searchText.includes(normalizedQuery))
-      || siteSearchItems.find((item) => queryTokens.every((token) => item.searchText.includes(token)));
+    const match = matchSiteSearchItem(siteSearchItems, normalizedQuery);
 
     if (match) {
       navigateSiteSearchItem(match);
@@ -1278,13 +1278,23 @@ function focusHistorySection(sectionId) {
   const cards = document.querySelectorAll('#education-history [data-history-section]');
   const target = document.querySelector(`#education-history [data-history-section="${sectionId}"]`);
   if (!target) return;
+  let story = document.getElementById('history-storymap');
+  if (story && target.dataset.storymapNode) {
+    // A hash change during StoryMaps startup can lose the requested heading.
+    // A fresh frame lets the story read the deep link when it initializes.
+    const selectedStory = story.cloneNode(false);
+    selectedStory.src = `${story.dataset.storymapUrl}#ref-${target.dataset.storymapNode}`;
+    story.replaceWith(selectedStory);
+    story = selectedStory;
+    document.getElementById('history-storymap-title').textContent = target.querySelector('h2').textContent;
+  }
 
   cards.forEach((card) => {
     card.classList.toggle('is-focused', card === target);
   });
 
   window.requestAnimationFrame(() => {
-    target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    (story || target).scrollIntoView({ behavior: 'smooth', block: 'center' });
   });
 }
 
@@ -1397,14 +1407,65 @@ function renderAll() {
   renderAccessControl();
 }
 
+function matchSiteSearchItem(items, normalizedQuery) {
+  const tokens = normalizedQuery.split(' ').filter(Boolean);
+  return items.find((item) => item.normalizedLabel === normalizedQuery)
+    || items.find((item) => item.normalizedShortLabel === normalizedQuery)
+    || items.find((item) => item.searchText.startsWith(normalizedQuery))
+    || items.find((item) => item.searchText.includes(normalizedQuery))
+    || items.find((item) => tokens.every((token) => item.searchText.includes(token)));
+}
+
+function buildIssueReportDraft(values) {
+  const read = (key) => String(values[key] || '').trim();
+  const subject = read('subject').replace(/[\r\n]+/g, ' ');
+  const message = read('message');
+  if (!subject || !message) throw new Error('Enter a subject and message to prepare your report.');
+  const email = read('email');
+  if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) throw new Error('Enter a valid email address, or leave the email field blank.');
+  const title = `[HRBMP ${read('type') || 'Feedback'}] ${subject}`;
+  const body = [
+    `Report type: ${read('type') || 'Feedback'}`, `Related page: ${read('page') || 'Not specified'}`,
+    `Name: ${read('name') || 'Not provided'}`, `Email: ${email || 'Not provided'}`, '', message
+  ].join('\n');
+  return {
+    href: `mailto:${DEMO_ADMIN_EMAIL}?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`,
+    text: `To: ${DEMO_ADMIN_EMAIL}\nSubject: ${title}\n\n${body}\n`
+  };
+}
+
+function prepareIssueReport() {
+  const status = document.getElementById('issue-status');
+  const actions = document.getElementById('issue-draft-actions');
+  actions.hidden = true;
+  try {
+    const values = Object.fromEntries(['type', 'page', 'name', 'email', 'subject', 'message']
+      .map((key) => [key, document.getElementById(`issue-${key}`).value]));
+    const draft = buildIssueReportDraft(values);
+    document.getElementById('issue-email-draft').href = draft.href;
+    const download = document.getElementById('issue-download-report');
+    const previous = download.getAttribute('href');
+    if (previous?.startsWith('blob:')) URL.revokeObjectURL(previous);
+    download.href = makeDownloadUrl(draft.text, 'text/plain;charset=utf-8');
+    actions.hidden = false;
+    status.className = 'demo-request-status';
+    status.textContent = 'Your draft is ready. Open it in your email app and send it, or download the report and email it to chengxue.li@stonybrook.edu.';
+  } catch (error) {
+    status.className = 'demo-request-status error';
+    status.textContent = error.message;
+  }
+}
+
 function bindControls() {
   bindPolicyAcknowledgments();
+  document.getElementById('issue-prepare-report')?.addEventListener('click', prepareIssueReport);
 
   [
     'bio-species',
     'bio-life-stage',
     'bio-program',
     'bio-region',
+    'bio-river-mile-start', 'bio-river-mile-end',
     'bio-sample',
     'bio-data-type',
     'bio-availability',
@@ -1418,7 +1479,6 @@ function bindControls() {
     'layer-records',
     'layer-regional-totals',
     'layer-region-reference',
-    'layer-river-centerline'
   ].forEach((id) => {
     const element = document.getElementById(id);
     if (!element) return;
@@ -1442,12 +1502,12 @@ function bindControls() {
     'env-variable',
     'env-program',
     'env-region',
+    'env-river-mile-start', 'env-river-mile-end',
     'env-sample',
     'env-basemap',
     'env-layer-values',
     'env-layer-regional-totals',
     'env-layer-region-reference',
-    'env-layer-river-centerline'
   ].forEach((id) => {
     const element = document.getElementById(id);
     if (!element) return;
@@ -1461,11 +1521,12 @@ function bindControls() {
   });
 
   [
-    'catalog-species',
+    'catalog-species', 'catalog-life-stage',
     'catalog-type', 'catalog-program', 'catalog-region', 'catalog-sample',
+    'catalog-river-mile-start', 'catalog-river-mile-end',
     'catalog-availability', 'catalog-year-start', 'catalog-year-end',
     'catalog-basemap', 'catalog-layer-images', 'catalog-layer-regional-totals',
-    'catalog-layer-region-reference', 'catalog-layer-river-centerline'
+    'catalog-layer-region-reference'
   ].forEach((id) => {
     const element = document.getElementById(id);
     if (!element) return;
@@ -1721,7 +1782,7 @@ function populateFilters() {
   const envSource = state.selectedEnvSource || 'hrbmp';
   const envVariableOptions = variablesForSource(envSource).map((key) => ({
     value: key,
-    label: ENV_VARIABLES[key].label
+    label: environmentalVariableLabel(key)
   }));
   const catalogRows = state.data.sampling_image_catalog || [];
   const catalogSpecies = sortHighlightSpecies(uniqueSorted(catalogRows.map((row) => window.HRBMPArchive ? row.common_name : row.species_common)));
@@ -1729,36 +1790,70 @@ function populateFilters() {
 
   populateSelect('bio-species', bioSpecies, 'All Species');
   populateSelect('bio-life-stage', bioLifeStages, 'All Life Stages');
-  populateSelect('bio-program', window.HRBMPArchive ? uniqueSorted(state.biologicalRows.map((row) => row.monitoring_program)) : BIOLOGICAL_MONITORING_PROGRAMS, 'All Programs');
-  populateSelect('bio-year-start', bioYears, 'Any Start');
-  populateSelect('bio-year-end', bioYears, 'Any End');
-  populateSelect('bio-month-start', bioMonths.map(monthOption), 'Any Start');
-  populateSelect('bio-month-end', bioMonths.map(monthOption), 'Any End');
-  populateSelect('bio-day-start', bioDays, 'Any Start');
-  populateSelect('bio-day-end', bioDays, 'Any End');
-  populateSelect('env-year-start', envYears, 'Any Start');
-  populateSelect('env-year-end', envYears, 'Any End');
-  populateSelect('env-month-start', envMonths.map(monthOption), 'Any Start');
-  populateSelect('env-month-end', envMonths.map(monthOption), 'Any End');
-  populateSelect('env-day-start', envDays, 'Any Start');
-  populateSelect('env-day-end', envDays, 'Any End');
+  populateSelect('bio-program', window.HRBMPArchive ? uniqueSorted(state.biologicalRows.map((row) => row.monitoring_program)) : BIOLOGICAL_MONITORING_PROGRAMS, 'All Surveys');
+  populateSelect('bio-year-start', bioYears, 'Any Year');
+  populateSelect('bio-year-end', bioYears, 'Any Year');
+  populateSelect('bio-month-start', bioMonths.map(monthOption), 'Any Month');
+  populateSelect('bio-month-end', bioMonths.map(monthOption), 'Any Month');
+  populateSelect('bio-day-start', bioDays, 'Any Day');
+  populateSelect('bio-day-end', bioDays, 'Any Day');
+  populateSelect('env-year-start', envYears, 'Any Year');
+  populateSelect('env-year-end', envYears, 'Any Year');
+  populateSelect('env-month-start', envMonths.map(monthOption), 'Any Month');
+  populateSelect('env-month-end', envMonths.map(monthOption), 'Any Month');
+  populateSelect('env-day-start', envDays, 'Any Day');
+  populateSelect('env-day-end', envDays, 'Any Day');
   populateSelect('env-variable', envVariableOptions, 'All Variables');
   ['bio', 'env'].forEach((prefix) => {
     const rows = state.demoRows.filter((row) => (row.asset_kind === 'environmental_data') === (prefix === 'env'));
-    populateSelect(`${prefix}-region`, uniqueSorted(rows.map((row) => row.river_region_name).filter(Boolean)), 'All Regions');
+    populateSelect(`${prefix}-region`, regionFilterOptions(rows), 'All Regions');
+    populateSelect(`${prefix}-river-mile-start`, riverDistanceOptions(rows), 'Any Distance');
+    populateSelect(`${prefix}-river-mile-end`, riverDistanceOptions(rows), 'Any Distance');
     populateSelect(`${prefix}-sample`, uniqueSorted(rows.map((row) => row.sample_id).filter(Boolean)), 'All Samples');
-    populateSelect(`${prefix}-program`, uniqueSorted(rows.map((row) => row.monitoring_program)), 'All Programs');
+    populateSelect(`${prefix}-program`, uniqueSorted(rows.map((row) => row.monitoring_program)), 'All Surveys');
   });
   populateSelect('bio-data-type', uniqueSorted(state.demoRows.filter((row) => row.asset_kind !== 'environmental_data').map((row) => row.asset_kind)).map((value) => ({ value, label: window.HRBMPArchive.DATA_TYPES[value] || value })), 'All Data Types');
   populateSelect('catalog-species', catalogSpecies, 'All Species');
+  populateSelect('catalog-life-stage', sortLifeStages(catalogRows.flatMap((row) => row.available_life_stages || [])), 'All Life Stages');
   populateSelect('catalog-type', window.HRBMPArchive ? catalogTypes.map((value) => ({ value, label: window.HRBMPArchive.DATA_TYPES[value] || value })) : catalogTypes, 'All Image Types');
-  populateSelect('catalog-program', uniqueSorted(catalogRows.map((row) => row.monitoring_program)), 'All Programs');
-  populateSelect('catalog-region', uniqueSorted(catalogRows.map((row) => row.river_region_name).filter(Boolean)), 'All Regions');
+  populateSelect('catalog-program', uniqueSorted(catalogRows.map((row) => row.monitoring_program)), 'All Surveys');
+  populateSelect('catalog-region', regionFilterOptions(catalogRows), 'All Regions');
+  populateSelect('catalog-river-mile-start', riverDistanceOptions(catalogRows), 'Any Distance');
+  populateSelect('catalog-river-mile-end', riverDistanceOptions(catalogRows), 'Any Distance');
   populateSelect('catalog-sample', uniqueSorted(catalogRows.map((row) => row.sample_id).filter(Boolean)), 'All Samples');
   const catalogYears = uniqueSorted(catalogRows.map((row) => row.year).filter(Boolean), true);
-  populateSelect('catalog-year-start', catalogYears, 'Any Start');
-  populateSelect('catalog-year-end', catalogYears, 'Any End');
+  populateSelect('catalog-year-start', catalogYears, 'Any Year');
+  populateSelect('catalog-year-end', catalogYears, 'Any Year');
 
+}
+
+function regionFilterOptions(rows) {
+  const options = new Map();
+  for (const row of rows) {
+    const value = row.river_region_name;
+    if (!value) continue;
+    const region = HRBMP_REGIONS.find((candidate) => candidate.code === canonicalRegionCode(row));
+    options.set(value, { value, label: region ? `Region ${region.number}: ${region.name} (${region.code})` : value,
+      rank: region?.number ?? Number.MAX_SAFE_INTEGER });
+  }
+  return [...options.values()].sort((a, b) => a.rank - b.rank || a.label.localeCompare(b.label));
+}
+
+function riverDistanceLabel(miles) {
+  const display = (number) => number.toLocaleString(undefined, { maximumFractionDigits: 3 });
+  return `${display(miles)} mi / ${display(miles * 1.609344)} km`;
+}
+
+function riverDistanceOptions(rows) {
+  return [...new Set(rows.map((row) => row.river_mile).filter(Number.isFinite))].sort((a, b) => a - b)
+    .map((miles) => ({ value: String(miles), label: riverDistanceLabel(miles) }));
+}
+
+function riverDistanceSummary(prefix) {
+  return ['start', 'end'].map((end) => {
+    const value = valueOf(`${prefix}-river-mile-${end}`);
+    return value === 'all' ? 'Any distance' : riverDistanceLabel(Number(value));
+  }).join(' to ');
 }
 
 function populateSelect(id, options, allLabel) {
@@ -1808,9 +1903,9 @@ function renderBiologicalMap() {
 
   renderMapStats('bio-map-stats', [
     ['Biological Records', sumRecordCounts(rows, 'biological')],
-    ['Species Shown', valueOf('bio-species') === 'all' ? 'All Species' : valueOf('bio-species')],
+    ['Species', valueOf('bio-species') === 'all' ? 'All Species' : valueOf('bio-species')],
     ['Life Stage', valueOf('bio-life-stage') === 'all' ? 'All Stages' : valueOf('bio-life-stage')],
-    ['Program', valueOf('bio-program') === 'all' ? 'All Programs' : valueOf('bio-program')]
+    ['Survey', valueOf('bio-program') === 'all' ? 'All Surveys' : valueOf('bio-program')]
   ]);
   updateDataRequestSummary(rows);
 
@@ -1825,10 +1920,6 @@ function renderBiologicalMap() {
     addRegionReferenceLayer(map, 'biological', rows);
   }
 
-  if (checked('layer-river-centerline')) {
-    addHudsonCenterlineLayer(map, 'biological');
-  }
-
   if (checked('layer-records')) {
     addBiologicalRecordDotLayer(map, mappedRows);
   }
@@ -1840,9 +1931,8 @@ function renderBiologicalMap() {
   setText('bio-selected', rows.length ? 'Use the map to inspect biological record availability by HRBMP region.' : 'No records match the selected filters.');
   updateLegend('biological', legendHtml('Biological Map', [
     checked('layer-records') && { color: '#1e8f84', label: 'Biological Records' },
-    checked('layer-regional-totals') && { color: '#1b8d86', label: 'Regional Totals' },
-    checked('layer-region-reference') && { color: '#755d2a', label: 'HRBMP Region Boundaries' },
-    checked('layer-river-centerline') && { color: '#176b78', label: 'Hudson River Centerline' }
+    checked('layer-regional-totals') && { color: '#1b8d86', label: 'Regional Record Totals' },
+    checked('layer-region-reference') && { color: '#172e3a', label: 'Region Reference Lines' },
   ].filter(Boolean)));
   fitRows(map, mappedRows);
 }
@@ -1853,11 +1943,12 @@ function currentBiologicalFilterSummary(rows = null) {
   const lines = [
     `Species: ${valueOf('bio-species') === 'all' ? 'All Species' : valueOf('bio-species')}`,
     `Life Stage: ${valueOf('bio-life-stage') === 'all' ? 'All Stages' : valueOf('bio-life-stage')}`,
-    `Monitoring Program: ${valueOf('bio-program') === 'all' ? 'All Programs' : valueOf('bio-program')}`,
-    `Year Range: ${valueOf('bio-year-start') === 'all' ? 'Any Start' : valueOf('bio-year-start')} to ${valueOf('bio-year-end') === 'all' ? 'Any End' : valueOf('bio-year-end')}`,
-    `Month Range: ${valueOf('bio-month-start') === 'all' ? 'Any Start' : valueOf('bio-month-start')} to ${valueOf('bio-month-end') === 'all' ? 'Any End' : valueOf('bio-month-end')}`,
-    `Day Range: ${valueOf('bio-day-start') === 'all' ? 'Any Start' : valueOf('bio-day-start')} to ${valueOf('bio-day-end') === 'all' ? 'Any End' : valueOf('bio-day-end')}`,
+    `Survey: ${valueOf('bio-program') === 'all' ? 'All Surveys' : valueOf('bio-program')}`,
+    `Year Range: ${valueOf('bio-year-start') === 'all' ? 'Any Year' : valueOf('bio-year-start')} to ${valueOf('bio-year-end') === 'all' ? 'Any Year' : valueOf('bio-year-end')}`,
+    `Month Range: ${valueOf('bio-month-start') === 'all' ? 'Any Month' : valueOf('bio-month-start')} to ${valueOf('bio-month-end') === 'all' ? 'Any Month' : valueOf('bio-month-end')}`,
+    `Day Range: ${valueOf('bio-day-start') === 'all' ? 'Any Day' : valueOf('bio-day-start')} to ${valueOf('bio-day-end') === 'all' ? 'Any Day' : valueOf('bio-day-end')}`,
     `Region: ${valueOf('bio-region') === 'all' ? 'All Regions' : valueOf('bio-region')}`,
+    `River distance: ${riverDistanceSummary('bio')}`,
     `Sample: ${valueOf('bio-sample') === 'all' ? 'All Samples' : valueOf('bio-sample')}`,
     `Data Type: ${window.HRBMPArchive.DATA_TYPES[valueOf('bio-data-type')] || 'All Data Types'}`,
     `Selected Available Items: ${formatNumber(filteredRows.length)}`
@@ -1879,8 +1970,9 @@ function renderDemo() {
 }
 
 function demoSupabaseKey() {
-  const configured = window.HRBMP_CONFIG?.publishableKey || window.HRBMP_SUPABASE_PUBLISHABLE_KEY;
-  if (configured && window.HRBMPArchive.isPublishableKey(String(configured).trim())) return String(configured).trim();
+  for (const configured of [window.HRBMP_CONFIG?.publishableKey, window.HRBMP_SUPABASE_PUBLISHABLE_KEY]) {
+    if (configured && window.HRBMPArchive.isPublishableKey(String(configured).trim())) return String(configured).trim();
+  }
   try {
     const saved = window.localStorage.getItem(DEMO_SUPABASE_KEY_STORAGE) || '';
     return window.HRBMPArchive.isPublishableKey(saved) ? saved : '';
@@ -2313,7 +2405,7 @@ function showAdminRequestReport(requestId) {
   const payload = adminRequestPayload(row);
   const form = payload.request_form || {};
   const filterRows = [
-    ['Survey Program', row.selected_program || 'All Programs'],
+    ['Survey', row.selected_program || 'All Surveys'],
     ['Species', row.selected_species || 'All Species'],
     ['HRBMP Region', row.selected_region || 'All Regions'],
     ['Sample', row.selected_sample_id || 'All Samples'],
@@ -2615,7 +2707,7 @@ function adminRequestFilters(row) {
     : 'All Data Types';
 
   return [
-    row.selected_program || 'All Programs',
+    row.selected_program || 'All Surveys',
     row.selected_species || 'All Species',
     row.selected_region || 'All Regions',
     row.selected_sample_id || 'All Samples',
@@ -2797,9 +2889,10 @@ function transferCatalogImageSelection() {
   const search = document.getElementById('bio-result-search');
   if (search) search.value = '';
   document.querySelectorAll('#biological-database .control-row select').forEach((select) => { select.value = 'all'; });
-  for (const [catalogField, bioField] of [['species', 'species'], ['type', 'data-type'],
+  for (const [catalogField, bioField] of [['species', 'species'], ['life-stage', 'life-stage'], ['type', 'data-type'],
     ['program', 'program'], ['region', 'region'], ['sample', 'sample'],
-    ['year-start', 'year-start'], ['year-end', 'year-end'], ['availability', 'availability']]) {
+    ['year-start', 'year-start'], ['year-end', 'year-end'], ['availability', 'availability'],
+    ['river-mile-start', 'river-mile-start'], ['river-mile-end', 'river-mile-end']]) {
     const select = document.getElementById(`bio-${bioField}`);
     const value = valueOf(`catalog-${catalogField}`);
     if (Array.from(select.options).some((option) => option.value === value)) select.value = value;
@@ -2818,7 +2911,8 @@ function databaseMatchingItems(scope, { allTypes = false } = {}) {
     program: valueOf(`${prefix}-program`), region: valueOf(`${prefix}-region`), sample: valueOf(`${prefix}-sample`),
     yearStart: valueOf(`${prefix}-year-start`), yearEnd: valueOf(`${prefix}-year-end`),
     monthStart: valueOf(`${prefix}-month-start`), monthEnd: valueOf(`${prefix}-month-end`),
-    dayStart: valueOf(`${prefix}-day-start`), dayEnd: valueOf(`${prefix}-day-end`)
+    dayStart: valueOf(`${prefix}-day-start`), dayEnd: valueOf(`${prefix}-day-end`),
+    riverMileStart: valueOf(`${prefix}-river-mile-start`), riverMileEnd: valueOf(`${prefix}-river-mile-end`)
   };
   const rows = scope === 'catalog' ? window.HRBMPArchive.filterImageItems(state.demoRows, filters)
     : window.HRBMPArchive.filterDatabaseItems(state.demoRows, scope, filters);
@@ -2894,7 +2988,7 @@ function renderDatabaseCategories(scope) {
 function createDatabaseAvailabilityTable(rows, scope) {
   const environmental = scope === 'environmental';
   const columns = environmental
-    ? ['Select', 'Sample', 'Date', 'Program', 'Region', 'Available Variables', 'Availability']
+    ? ['Select', 'Sample', 'Date', 'Survey', 'Region', 'Available Variables', 'Availability']
     : ['Select', 'Sample', 'Date', 'Species', 'Region', 'File / Record', 'Availability'];
   const table = document.createElement('table');
   const head = table.createTHead().insertRow();
@@ -2926,7 +3020,7 @@ function createDatabaseAvailabilityTable(rows, scope) {
     appendCell(tr, environmental ? row.monitoring_program : sampleFile && row.metadata_linked ? 'Sample-level file' : row.common_name);
     appendCell(tr, row.river_region_name || 'Unassigned');
     if (environmental) {
-      appendCell(tr, row.available_variables.map((key) => ENV_VARIABLES[key]?.label || key).join(', '));
+      appendCell(tr, row.available_variables.map((key) => environmentalVariableLabel(key)).join(', '));
       tr.lastElementChild.className = 'database-variable-list';
     } else {
       appendCell(tr, row.asset_kind === 'processed_abundance_count' ? 'Sample-species count record' : row.original_file_name || 'Unnamed file');
@@ -2960,7 +3054,7 @@ function renderDatabaseAvailability(scope) {
   const summary = scope === 'biological' ? [
     ['Matching Items', rows.length], ['Samples', new Set(rows.map((row) => row.sample_id).filter(Boolean)).size],
     ['Count Records', rows.filter((row) => row.asset_kind === 'processed_abundance_count').length],
-    ['Uploaded Files', rows.filter((row) => row.available && row.catalog_id.startsWith('upload:')).length]
+    ['Available Fish Images', available.filter((row) => row.asset_kind === 'representative_species_image').length]
   ] : scope === 'catalog' ? [
     ['Available Images', available.length], ['Samples', new Set(rows.map((row) => row.sample_id).filter(Boolean)).size],
     ['Species', new Set(rows.map((row) => row.taxon_code).filter((code) => code !== null && code !== undefined)).size]
@@ -3023,6 +3117,8 @@ async function submitLiveDataRequest(scope, prefix, rows, requestScope, summary,
     day_start: scope === 'archive' ? null : valueOrNull(valueOf(`${filterPrefix}-day-start`)),
     day_end: scope === 'archive' ? null : valueOrNull(valueOf(`${filterPrefix}-day-end`)),
     region: valueOf(`${filterPrefix}-region`),
+    river_mile_start: valueOrNull(valueOf(`${filterPrefix}-river-mile-start`)),
+    river_mile_end: valueOrNull(valueOf(`${filterPrefix}-river-mile-end`)),
     sample_id: valueOf(`${filterPrefix}-sample`),
     variable: scope === 'environmental' ? valueOf('env-variable') : null,
     data_type: scope === 'biological' ? valueOf('bio-data-type') : null,
@@ -3129,10 +3225,10 @@ function populateDemoFilters() {
   const regions = uniqueSorted(rows.map((row) => row.river_region_name).filter(Boolean));
   const samples = uniqueSorted(rows.map((row) => row.sample_id).filter(Boolean));
 
-  populateSelect('demo-program', programs, 'All Programs');
+  populateSelect('demo-program', programs, 'All Surveys');
   populateSelect('demo-species', species, 'All Species');
-  populateSelect('demo-year-start', years, 'Any Start');
-  populateSelect('demo-year-end', years, 'Any End');
+  populateSelect('demo-year-start', years, 'Any Year');
+  populateSelect('demo-year-end', years, 'Any Year');
   populateSelect('demo-region', regions, 'All Regions');
   populateSelect('demo-sample', samples, 'All Samples');
 }
@@ -3266,9 +3362,9 @@ function updateDemoRequestSummary(rows = state.demoLastFilteredRows || []) {
 function currentDemoRequestSummary(rows = state.demoLastFilteredRows || []) {
   const dataTypes = selectedDemoDataTypes().map(formatAccessLevel).join(', ') || 'None selected';
   return [
-    `Survey Program: ${valueOf('demo-program') === 'all' ? 'All Programs' : valueOf('demo-program')}`,
+    `Survey: ${valueOf('demo-program') === 'all' ? 'All Surveys' : valueOf('demo-program')}`,
     `Species: ${valueOf('demo-species') === 'all' ? 'All Species' : valueOf('demo-species')}`,
-    `Year Range: ${valueOf('demo-year-start') === 'all' ? 'Any Start' : valueOf('demo-year-start')} to ${valueOf('demo-year-end') === 'all' ? 'Any End' : valueOf('demo-year-end')}`,
+    `Year Range: ${valueOf('demo-year-start') === 'all' ? 'Any Year' : valueOf('demo-year-start')} to ${valueOf('demo-year-end') === 'all' ? 'Any Year' : valueOf('demo-year-end')}`,
     `HRBMP Region: ${valueOf('demo-region') === 'all' ? 'All Regions' : valueOf('demo-region')}`,
     `Sample: ${valueOf('demo-sample') === 'all' ? 'All Samples' : valueOf('demo-sample')}`,
     `Data Types: ${dataTypes}`,
@@ -3336,6 +3432,12 @@ function buildDemoRequestPayload() {
 }
 
 async function insertDemoDataRequest(key, payload) {
+  // A fresh metadata cache can load without fetching the browser configuration.
+  // Resolve a public key before posting, including when localStorage is unavailable.
+  if (!window.HRBMPArchive.isPublishableKey(key)) {
+    key = await window.HRBMPArchive.fetchPublishableKey(DEMO_SUPABASE_URL);
+    window.HRBMP_SUPABASE_PUBLISHABLE_KEY = key;
+  }
   const response = await fetch(`${DEMO_SUPABASE_URL}/rest/v1/hrbmp_data_requests`, {
     method: 'POST',
     headers: {
@@ -3421,12 +3523,13 @@ function currentEnvironmentalFilterSummary(rows = null) {
 
   const lines = [
     `Database: ${sourceMeta.label}`,
-    `Variable: ${requestedVariable === 'all' ? 'All Recorded Variables' : variableMeta.label}`,
-    `Year Range: ${valueOf('env-year-start') === 'all' ? 'Any Start' : valueOf('env-year-start')} to ${valueOf('env-year-end') === 'all' ? 'Any End' : valueOf('env-year-end')}`,
-    `Month Range: ${valueOf('env-month-start') === 'all' ? 'Any Start' : valueOf('env-month-start')} to ${valueOf('env-month-end') === 'all' ? 'Any End' : valueOf('env-month-end')}`,
-    `Day Range: ${valueOf('env-day-start') === 'all' ? 'Any Start' : valueOf('env-day-start')} to ${valueOf('env-day-end') === 'all' ? 'Any End' : valueOf('env-day-end')}`,
-    `Monitoring Program: ${valueOf('env-program') === 'all' ? 'All Programs' : valueOf('env-program')}`,
+    `Variable: ${requestedVariable === 'all' ? 'All Recorded Variables' : environmentalVariableLabel(variable)}`,
+    `Year Range: ${valueOf('env-year-start') === 'all' ? 'Any Year' : valueOf('env-year-start')} to ${valueOf('env-year-end') === 'all' ? 'Any Year' : valueOf('env-year-end')}`,
+    `Month Range: ${valueOf('env-month-start') === 'all' ? 'Any Month' : valueOf('env-month-start')} to ${valueOf('env-month-end') === 'all' ? 'Any Month' : valueOf('env-month-end')}`,
+    `Day Range: ${valueOf('env-day-start') === 'all' ? 'Any Day' : valueOf('env-day-start')} to ${valueOf('env-day-end') === 'all' ? 'Any Day' : valueOf('env-day-end')}`,
+    `Survey: ${valueOf('env-program') === 'all' ? 'All Surveys' : valueOf('env-program')}`,
     `Region: ${valueOf('env-region') === 'all' ? 'All Regions' : valueOf('env-region')}`,
+    `River distance: ${riverDistanceSummary('env')}`,
     `Sample: ${valueOf('env-sample') === 'all' ? 'All Samples' : valueOf('env-sample')}`,
     `Selected Available Samples: ${formatNumber(filteredRows.length)}`
   ];
@@ -3532,11 +3635,11 @@ const RIVER_REGION_METRICS = {
 };
 
 const RIVER_REGION_HEAT_COLORS = [
-  { fill: '#d9eee9', text: '#153d35' },
-  { fill: '#a7d5ca', text: '#153d35' },
-  { fill: '#6eb4a5', text: '#153d35' },
-  { fill: '#277c6a', text: '#ffffff' },
-  { fill: '#0b5148', text: '#ffffff' }
+  { fill: '#eff3ff', text: '#122536' },
+  { fill: '#bdd7e7', text: '#122536' },
+  { fill: '#6baed6', text: '#122536' },
+  { fill: '#2171b5', text: '#ffffff' },
+  { fill: '#08306b', text: '#ffffff' }
 ];
 const RIVER_REGION_EMPTY_COLOR = { fill: '#edf1f3', text: '#526b75' };
 
@@ -3655,7 +3758,7 @@ function selectEnvironmentalSource(sourceKey) {
   state.selectedEnvSource = sourceKey;
   const variableSelect = document.getElementById('env-variable');
   const variables = variablesForSource(sourceKey);
-  populateSelect('env-variable', variables.map((key) => ({ value: key, label: ENV_VARIABLES[key].label })), 'Select Covariate');
+  populateSelect('env-variable', variables.map((key) => ({ value: key, label: environmentalVariableLabel(key) })), 'Select Covariate');
   if (variableSelect && variables.length > 0) {
     variableSelect.value = variables[0];
   }
@@ -3681,6 +3784,7 @@ function renderEnvironmentalMap() {
   renderMapStats('env-map-stats', [
     ['Environmental Records', sumRecordCounts(rows, 'environmental')],
     ['Selected Variable', requestedVariable === 'all' ? 'All Recorded Variables' : variableMeta.label],
+    ['Survey', valueOf('env-program') === 'all' ? 'All Surveys' : valueOf('env-program')],
     ['Covariate Source', sourceMeta.label]
   ]);
   updateEnvironmentalDataRequestSummary(rows);
@@ -3694,10 +3798,6 @@ function renderEnvironmentalMap() {
 
   if (checked('env-layer-region-reference')) {
     addRegionReferenceLayer(map, 'environmental', rows);
-  }
-
-  if (checked('env-layer-river-centerline')) {
-    addHudsonCenterlineLayer(map, 'environmental');
   }
 
   if (checked('env-layer-values')) {
@@ -3714,9 +3814,8 @@ function renderEnvironmentalMap() {
 
   updateLegend('environmental', legendHtml('Environmental Map', [
     checked('env-layer-values') && { color: '#2f6f9f', label: 'Environmental Records' },
-    checked('env-layer-regional-totals') && { color: '#1b8d86', label: 'Regional Totals' },
-    checked('env-layer-region-reference') && { color: '#755d2a', label: 'HRBMP Region Boundaries' },
-    checked('env-layer-river-centerline') && { color: '#176b78', label: 'Hudson River Centerline' }
+    checked('env-layer-regional-totals') && { color: '#1b8d86', label: 'Regional Record Totals' },
+    checked('env-layer-region-reference') && { color: '#172e3a', label: 'Region Reference Lines' },
   ].filter(Boolean)));
   fitRows(map, rows);
 }
@@ -3727,14 +3826,13 @@ function renderImageCatalogMap() {
   const mappedImages = samples.reduce((total, sample) => total + sample.image_items.length, 0);
   renderMapStats('catalog-map-stats', [
     ['Available Images', images.filter((image) => image.available).length],
-    ['Mapped Samples', samples.length]
+    ['Samples with Coordinates', samples.length]
   ]);
   if (!isActiveTab('sampling-image-catalog')) return;
   const map = ensureLeafletMap('catalog-map', 'catalog');
   if (!map) return;
   clearMapLayers('catalog');
   if (checked('catalog-layer-region-reference')) addRegionReferenceLayer(map, 'catalog', samples);
-  if (checked('catalog-layer-river-centerline')) addHudsonCenterlineLayer(map, 'catalog');
   if (checked('catalog-layer-images')) addImageAvailabilityLayer(map, samples);
   if (checked('catalog-layer-regional-totals')) addRegionTotalCircleLayer(map, 'catalog', samples);
   setText('catalog-selected', images.length
@@ -3744,8 +3842,7 @@ function renderImageCatalogMap() {
     checked('catalog-layer-images') && { color: '#1e8f84', label: 'Image Counts' },
     checked('catalog-layer-images') && samples.some((sample) => sample.missing_image_count) && { color: '#bd7a1e', label: 'Awaiting Upload' },
     checked('catalog-layer-regional-totals') && { color: '#1b8d86', label: 'Regional Image Totals' },
-    checked('catalog-layer-region-reference') && { color: '#755d2a', label: 'Region Boundaries' },
-    checked('catalog-layer-river-centerline') && { color: '#176b78', label: 'River Centerline' }
+    checked('catalog-layer-region-reference') && { color: '#172e3a', label: 'Region Reference Lines' },
   ].filter(Boolean)));
   fitRows(map, samples);
 }
@@ -3766,7 +3863,7 @@ function addImageAvailabilityLayer(map, samples) {
     marker.bindTooltip(`${escapeHtml(sample.sample_id)}: ${sample.image_count} available image(s), ${sample.missing_image_count} awaiting upload.`);
     marker.bindPopup(`<h3>${escapeHtml(sample.sample_id)}</h3><dl>
       <dt>Date</dt><dd>${escapeHtml(sample.sample_date || 'Unassigned')}</dd>
-      <dt>Program</dt><dd>${escapeHtml(sample.monitoring_program)}</dd>
+      <dt>Survey</dt><dd>${escapeHtml(sample.monitoring_program)}</dd>
       <dt>Region</dt><dd>${escapeHtml(sample.river_region_name || 'Unassigned')}</dd>
       <dt>Available Images</dt><dd>${formatNumber(sample.image_count)}</dd>
       <dt>Awaiting Upload</dt><dd>${formatNumber(sample.missing_image_count)}</dd></dl>
@@ -3939,7 +4036,7 @@ function addRegionReferenceLayer(map, mapKey, rows) {
   const layer = L.layerGroup();
 
   HRBMP_REGIONS.forEach((region) => {
-    const middle = interpolateHudsonCenterline((region.min_river_mile + region.max_river_mile) / 2);
+    const middle = interpolateRegionReference((region.min_river_mile + region.max_river_mile) / 2);
     const label = L.marker([middle.latitude, middle.longitude - 0.39], {
       icon: L.divIcon({
         className: 'region-line-label',
@@ -3958,25 +4055,6 @@ function addRegionReferenceLayer(map, mapKey, rows) {
   const finalRegion = HRBMP_REGIONS[HRBMP_REGIONS.length - 1];
   layer.addLayer(regionBoundaryLine(finalRegion.max_river_mile, `Region ${finalRegion.number} ends at River Mile ${finalRegion.max_river_mile}`));
 
-  layer.addTo(map);
-  state.layers[mapKey].push(layer);
-}
-
-function addHudsonCenterlineLayer(map, mapKey) {
-  const layer = L.layerGroup();
-  const line = L.polyline(
-    HUDSON_CENTERLINE.map((point) => [point.latitude, point.longitude]),
-    {
-      color: '#176b78',
-      weight: 3,
-      opacity: 0.82,
-      dashArray: '7 6'
-    }
-  );
-  line.bindTooltip('Hudson River centerline reference', {
-    sticky: true
-  });
-  layer.addLayer(line);
   layer.addTo(map);
   state.layers[mapKey].push(layer);
 }
@@ -4052,14 +4130,15 @@ function regionTotalPosition(region, rows) {
       longitude: average(regionRows.map((row) => row.longitude))
     };
   }
-  return interpolateHudsonCenterline((region.min_river_mile + region.max_river_mile) / 2);
+  return interpolateRegionReference((region.min_river_mile + region.max_river_mile) / 2);
 }
 
 function canonicalRegionCode(row) {
   const regionCode = String(row.region_code || '').trim().toUpperCase();
   if (regionCode) return regionCode;
 
-  const regionNumber = asNumberOrNull(row.region_number);
+  const regionNumber = row.region_number === null || row.region_number === undefined || row.region_number === ''
+    ? null : asNumberOrNull(row.region_number);
   if (Number.isFinite(regionNumber)) {
     const byNumber = HRBMP_REGIONS.find((region) => region.number === regionNumber);
     if (byNumber) return byNumber.code;
@@ -4069,7 +4148,8 @@ function canonicalRegionCode(row) {
   const byName = HRBMP_REGIONS.find((region) => region.name.toLowerCase() === regionName);
   if (byName) return byName.code;
 
-  const riverMile = asNumberOrNull(row.river_mile);
+  const riverMile = row.river_mile === null || row.river_mile === undefined || row.river_mile === ''
+    ? null : asNumberOrNull(row.river_mile);
   const byMile = Number.isFinite(riverMile) && HRBMP_REGIONS.find((region) => riverMile >= region.min_river_mile && riverMile <= region.max_river_mile);
   return byMile ? byMile.code : '';
 }
@@ -4081,25 +4161,25 @@ function rowsForHudsonRegion(rows, region) {
 }
 
 function regionBoundaryLine(riverMile, title) {
-  const point = interpolateHudsonCenterline(riverMile);
+  const point = interpolateRegionReference(riverMile);
   const line = L.polyline([
     [point.latitude, point.longitude - 0.39],
     [point.latitude, point.longitude + 0.08]
   ], {
-    color: '#5f6368',
-    weight: 1.6,
-    opacity: 0.78,
-    dashArray: '4 3',
+    color: '#172e3a',
+    weight: 3,
+    opacity: 1,
+    dashArray: '8 5',
     interactive: true
   });
-  line.bindTooltip(title, { sticky: true });
+  line.bindTooltip(`${title} (approximate reference location)`, { sticky: true });
   return line;
 }
 
-function interpolateHudsonCenterline(riverMile) {
-  for (let index = 0; index < HUDSON_CENTERLINE.length - 1; index += 1) {
-    const start = HUDSON_CENTERLINE[index];
-    const end = HUDSON_CENTERLINE[index + 1];
+function interpolateRegionReference(riverMile) {
+  for (let index = 0; index < HUDSON_REGION_REFERENCE_POINTS.length - 1; index += 1) {
+    const start = HUDSON_REGION_REFERENCE_POINTS[index];
+    const end = HUDSON_REGION_REFERENCE_POINTS[index + 1];
     if (riverMile >= start.river_mile && riverMile <= end.river_mile) {
       const position = (riverMile - start.river_mile) / (end.river_mile - start.river_mile);
       return {
@@ -4108,7 +4188,7 @@ function interpolateHudsonCenterline(riverMile) {
       };
     }
   }
-  return HUDSON_CENTERLINE[HUDSON_CENTERLINE.length - 1];
+  return HUDSON_REGION_REFERENCE_POINTS[HUDSON_REGION_REFERENCE_POINTS.length - 1];
 }
 
 function addRegionLayer(map, mapKey, rows, options) {
@@ -5269,6 +5349,8 @@ function scrollToElementWithOffset(id, offset = 80) {
 }
 
 function lifeStageRank(lifeStage) {
+  const fjsIndex = Object.values(window.HRBMPArchive?.FJS_LIFE_STAGES || {}).indexOf(lifeStage);
+  if (fjsIndex !== -1) return fjsIndex;
   const index = CATALOG_LIFE_STAGE_DISTRIBUTION.findIndex((stage) => stage.life_stage === lifeStage);
   return index === -1 ? Number.MAX_SAFE_INTEGER : index;
 }

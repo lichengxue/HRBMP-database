@@ -71,11 +71,13 @@
 .survey-explanation summary { cursor: pointer; font-weight: 700; line-height: 1.5; }
 .survey-explanation li { margin-top: 12px; line-height: 1.6; }
 .activity-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 24px; }
-.activity-actions button { border: 1px solid #246e5e; border-radius: 7px; background: #246e5e; color: #fff; padding: 11px 16px; font: inherit; font-size: .9rem; font-weight: 700; cursor: pointer; }
-.activity-actions button:hover { background: #175445; }
+.activity-actions button, .activity-actions .activity-button-link { border: 1px solid #246e5e; border-radius: 7px; background: #246e5e; color: #fff; padding: 11px 16px; font: inherit; font-size: .9rem; font-weight: 700; cursor: pointer; }
+.activity-actions .activity-button-link { display: inline-flex; align-items: center; text-decoration: none; }
+.activity-actions button:hover, .activity-actions .activity-button-link:hover { background: #175445; }
 .activity-actions button:disabled { opacity: .5; cursor: default; }
 .activity-actions .activity-button-secondary, .activity-actions [data-print-activity] { background: #fff; color: #286452; border-color: #b8ccc2; }
-.activity-actions button:focus-visible { outline: 3px solid #2f6f9f; outline-offset: 3px; }
+.activity-actions .activity-button-link.activity-button-secondary:hover { background: #edf6f0; color: #174c3d; }
+.activity-actions button:focus-visible, .activity-actions .activity-button-link:focus-visible { outline: 3px solid #2f6f9f; outline-offset: 3px; }
 .survey-budget .activity-actions { display: grid; }
 #survey-save-status, #matching-status { line-height: 1.5; color: #3d6553; font-size: .9rem; }
 .young-fish-panel { margin-bottom: 28px; }

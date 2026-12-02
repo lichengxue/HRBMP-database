@@ -66,7 +66,11 @@ means twice per year. There is no automatic score for scientific survey quality.
 
 The matching activity uses the five adult and five young-fish images from the
 supplied Word worksheet. Letters A–E retain the worksheet order. Image choices
-and students' observations can be compared side by side and printed. No answer
+and students' observations can be compared side by side. **Print worksheet (PDF)**
+opens the supplied blank worksheet, preserving its one-page layout and larger
+young-fish images. **Download Word worksheet** provides the unchanged editable
+source. These resources are separate from the student's current online choices.
+No answer
 key was supplied, so automatic correctness grading is disabled. Do not infer or
 publish a key from appearance alone; have the teaching team verify it first.
 
@@ -83,6 +87,25 @@ python scripts/build_education_activities.py --survey-deck "path/to/challenge.pp
 
 Reimporting replaces the JSON from the source documents; review local content
 edits before doing so. All source filenames and SHA-256 hashes are in the JSON.
+
+The printable worksheet supplied on December 1, 2026 contains the same ten
+embedded images as the online matching game. Its provenance and output hashes
+are in `gui/teaching-materials/matching-worksheet.json`. The PDF is a native
+Microsoft Word export, tagged for accessibility, and was reviewed as a complete
+one-page US Letter sheet. Both downloads are checked in, so viewing the page
+or rebuilding its HTML requires neither the user's Downloads folder nor Word.
+To replace the worksheet with an authorized update on Windows:
+
+```powershell
+./scripts/export_matching_worksheet.ps1 -SourceDocument "path/to/worksheet.docx"
+python scripts/build_education_activities.py
+```
+
+Fish Tales already provides the full educational species profiles. The Photo
+Gallery's Fish Species collection provides representative archive photographs
+and short biology captions. Any decision to merge these sections or add a
+second profile format remains an editorial decision for the teaching group;
+this worksheet update changes neither collection.
 
 ## Supplementary slides
 

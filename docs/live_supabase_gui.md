@@ -106,12 +106,11 @@ date, type, and availability. **Environmental Database** filters actual samples
 by recorded variable, program, location, and date. Its table lists available
 variables, not mean values or fabricated measurements. Both database pages keep
 their interactive maps visible above the availability tables, with GIS layer
-controls and **Street Map** selected by default. Esri ArcGIS satellite imagery,
-light reference, and topographic basemaps remain available. Street Map uses the
-standard OpenStreetMap HTTPS tiles with visible linked attribution. Light Reference
-uses those same tiles with a grayscale/light treatment applied only to the tile
-layer, not to availability markers. It no longer uses the CARTO endpoint requiring
-an API key. Browser caching and normal viewport-only loading are preserved;
+controls and **Streets** selected by default, using OpenStreetMap tiles with
+linked attribution. **Light Gray Canvas** uses Esri's
+`Canvas/World_Light_Gray_Base` tile service, through zoom 16. **Imagery** uses
+Esri World Imagery; Topographic remains available. These are distinct sources,
+with attribution on each map. Browser caching and viewport-only loading are preserved;
 the public tile service is best-effort, not guaranteed hosting. Follow the
 [OpenStreetMap tile policy](https://operations.osmfoundation.org/policies/tiles/).
 Map layers use the same real catalog
@@ -128,13 +127,13 @@ include policy consent and a complete list of catalog IDs, rather than a
 truncated preview or user-supplied Storage paths. The redundant archive/demo
 page is removed; old `#data-archive` and `#demo` links redirect to Biological Database.
 
-**Sampling Image Catalog** has a visible ArcGIS map and the same availability
-selection workflow. Species, image type, program, region, sample, year, and upload
+**Specimen Image Catalog** has a visible map and the same availability
+selection workflow. Species, life stage, image type, program, region, sample, year, and upload
 status filters apply to both the map and table. Sample and clustered markers show
 available image-file counts; regional totals also count files, not biological
 observations. Missing uploads are shown separately and cannot be requested.
-Images without linked coordinates remain in the table and in the **Unmapped
-Images** count; no location is invented. Map popups can filter the table to a
+Images without linked coordinates remain in the table; **Samples with Coordinates**
+counts sample locations shown on the map. No location is invented. Map popups can filter the table to a
 sample. **Request Selected Images** carries the exact selected image IDs into the
 existing biological request form. Image previews and downloads are not made public.
 
@@ -147,6 +146,92 @@ of the source CSV. Documents without a species assignment are labeled sample-lev
 files when linked to a sample. The status line reports available and selected totals
 separately: zero selected does not mean zero data available. Exact catalog IDs and
 private approval requirements are unchanged.
+
+FJS fish images use the dictionary's life-stage names for filtering on both the
+Biological Database and Specimen Image Catalog pages. The browser maps the
+stored photo code, or a recognized filename when that code is missing, as
+documented in [the filename convention](fjs_photo_filename_conventions.md#life-stage-codes).
+This also applies to previously cached catalog records; it requires no database
+backfill. Count-record stage coverage remains as supplied by the database.
+The Biological Database's **Available Fish Images** total counts available photo
+files matching the current filters. Multiple views of one specimen count as
+multiple images, not multiple fish or biological observations.
+
+## Review refinements (December 1, 2026)
+
+All three availability pages call the individual monitoring surveys **Survey**.
+Region selectors retain their original filter values and display the region
+number, full name, and abbreviation. River Distance Start/End selectors show
+the recorded river mile and its kilometer equivalent (`1 mi = 1.609344 km`);
+filtering retains the original mile values without rounding. Records without
+river miles remain visible until a distance bound is selected. Date controls
+use Start/End and Any Year/Month/Day. Environmental variable labels include units
+where supplied by the variable dictionary; salinity is not offered without data.
+Fish common names use initial capitals. `Young-of-year` is the display label
+for FJS code `04` and equivalent older cached labels.
+
+The river-region strip uses a sequential blue palette with explicit counts and
+a numeric legend. Shading remains ordered in grayscale; numeric text contrast
+is checked at 4.5:1 or greater. Regional map totals count sample–taxon records
+for biology, samples for environmental coverage, and available image files for
+the specimen catalog. They do not represent numbers of individual fish.
+
+The former centerline overlay was a polyline through hand-authored points,
+not an authoritative hydrographic dataset, and has been removed. Those points
+remain only for approximate region-divider/label placement and regional-marker
+fallbacks. Region lines are labeled as approximate references and use darker,
+thicker dashes. Sample markers use catalog coordinates.
+
+Esri documents the [Light Gray Canvas raster service and its December 2029
+retirement](https://www.esri.com/arcgis-blog/products/arcgis-living-atlas/announcements/sunsetting-legacy-basemaps).
+The current tile service is used directly; it must be replaced with the
+supported vector basemap before retirement.
+
+Request forms identify the required name, email, and policy-consent fields,
+and use 16px input text. A fresh catalog cache can be restored without resolving
+the public browser key. Submission now retrieves a missing publishable key from
+`public-archive-config` before posting; failed or privileged-key responses stop
+the request. Tests mock both this configuration lookup and the insert, so no
+real request or email is generated by verification.
+
+## Demonstration readiness checks
+
+On December 1, 2026, browser checks submitted signed-out biological, environmental,
+and image requests to the live intake API. A fourth request exercised the fresh
+metadata-cache path with no browser key loaded. Each returned HTTP 201; a separate
+verification confirmed the exact selected catalog IDs, consent, and `submitted`
+status. Only clearly labeled test records were read and removed afterward.
+An additional request with all 11,688 matching biological items (about 546 KB)
+returned HTTP 201 and retained every selected ID, confirming the default large
+request path is not truncated. Its test record was also removed.
+No approval or email-delivery function was invoked. This verifies public intake;
+it does not verify a delivered email or the recipient's download experience.
+
+The local site audit covered all 52 page routes at desktop and mobile sizes,
+local asset/link integrity, and image decoding. Readiness refinements add one
+semantic page heading where missing, label homepage counts by what is actually
+counted, replace empty teacher-resource placeholders with available resources,
+and clarify that data requests do not require a login.
+The final audit passed all 104 desktop/mobile route checks, decoded all 124 local
+images, and found no missing local assets, broken internal links, unlabeled form
+controls, horizontal overflow, or JavaScript errors. Portal search now prioritizes
+a section name such as Fish Tales over one of its child profiles. Page navigation
+returns to the heading instead of carrying a previous page's scroll position.
+
+External checks found no 404/410 responses among 112 linked resources. Ninety-three
+responded successfully to automated requests; NOAA also opened in a browser, and
+all ten YouTube videos returned available public metadata. NYSDEC, Hudson River
+Park, and several publisher pages blocked automated access; those external pages
+could not be fully verified in this environment. Their official links are retained.
+
+The Issue Report form prepares an email draft and a downloadable text copy.
+It does not claim that a report has already been submitted. Visitors review and
+send the draft in their own email app; it does not send messages automatically.
+Subject and message are required; name and email are optional.
+
+The public GitHub Pages build must be deployed separately to receive local fixes.
+The demonstration checks above were performed against the local build connected
+to the live Supabase catalog and intake API.
 
 Deploy the updated delivery function:
 

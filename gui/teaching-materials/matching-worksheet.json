@@ -1,0 +1,17 @@
+{
+  "title": "Match the Young Fish to the Adult",
+  "source_filename": "Match Juvenile to Adult Activity (1).docx",
+  "source_sha256": "9e129b3f81928df0806f94ee81ec58e07fadfbee2b4ce38c538b574472fc5b16",
+  "pages": 1,
+  "docx": {
+    "path": "teaching-materials/match-juvenile-to-adult-worksheet.docx",
+    "sha256": "9e129b3f81928df0806f94ee81ec58e07fadfbee2b4ce38c538b574472fc5b16",
+    "bytes": 3756551
+  },
+  "pdf": {
+    "path": "teaching-materials/match-juvenile-to-adult-worksheet.pdf",
+    "sha256": "1ba6e313f44f6298a234f41f589a8b79ff3f4abd81ef911a469212e93b546644",
+    "bytes": 224678
+  },
+  "export": "Microsoft Word PDF export; source layout retained"
+}

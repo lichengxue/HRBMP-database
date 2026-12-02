@@ -93,6 +93,73 @@ test('biological filters select real records/files by species, location, date, t
   assert.equal(archive.filterDatabaseItems(rows, 'biological', { ...filters, dayStart: '04' }).length, 0);
 });
 
+test('FJS photo codes filter by the dictionary stages, including unidentified and the two older categories', () => {
+  const stages = ['Unidentified', 'Egg', 'Yolk-sac larvae', 'Post-yolk-sac larvae',
+    'Young-of-year', 'Yearling', 'Older than yearling', 'Yearling or older'];
+  for (const source of ['stored code', 'filename']) {
+    const rows = stages.map((_stage, index) => archive.normalizeItem(item(index, {
+      sample_id: '98_20181126_1285', available_life_stages: [],
+      ...(source === 'stored code' ? { life_stage_code: String(index).padStart(2, '0') }
+        : { original_file_name: `98_20181126_1285_01_001_${String(index).padStart(2, '0')}_01_01_00.jpg` })
+    })));
+    stages.forEach((stage, index) => {
+      assert.deepEqual(rows[index].available_life_stages, [stage], source);
+      assert.deepEqual(archive.filterDatabaseItems(rows, 'biological', { lifeStage: stage }), [rows[index]], source);
+      assert.deepEqual(archive.filterImageItems(rows, { lifeStage: stage }), [rows[index]], source);
+    });
+    assert.equal(archive.filterImageItems(rows, { lifeStage: 'Adult' }).length, 0);
+  }
+});
+
+test('FJS filename variants supply missing codes without borrowing count-record stage coverage', () => {
+  const sample_id = '98_20181126_1285';
+  const variants = [
+    ['98_20181126_1285_01_001_04_01_01_00.jpg', null],
+    ['98_20181126_1285_J01_001_04_01_02.JPG', ''],
+    ['98_20181126_1285_01_001_04_01_01.JPEG', '  ']
+  ];
+  const photos = variants.map(([original_file_name, life_stage_code], i) => archive.normalizeItem(item(i, {
+    sample_id, original_file_name, life_stage_code
+  })));
+  for (const photo of photos) {
+    assert.equal(photo.life_stage_code, '04');
+    assert.deepEqual(photo.available_life_stages, ['Young-of-year']);
+    assert.deepEqual(archive.normalizeItem(photo), photo);
+  }
+  const counts = archive.normalizeItem(item(10, {
+    sample_id, asset_kind: 'processed_abundance_count', available_life_stages: ['Yearling']
+  }));
+  const rows = [counts, ...photos];
+  assert.deepEqual(archive.filterImageItems(rows, { lifeStage: 'Young-of-year' }), photos);
+  assert.deepEqual(archive.filterImageItems(rows, { lifeStage: 'Yearling' }), []);
+  assert.deepEqual(archive.buildMapRows(rows).biological[0].available_life_stages, ['Yearling', 'Young-of-year']);
+  assert.deepEqual(counts.available_life_stages, ['Yearling']);
+});
+
+test('FJS stage inference respects stored metadata and rejects unknown codes or unrelated filenames', () => {
+  const photo = { sample_id: '98_20181126_1285', original_file_name: '98_20181126_1285_01_001_04_01_01_00.jpg' };
+  const stored = archive.normalizeItem(item(1, { ...photo, life_stage_code: 5, available_life_stages: ['Yearling'] }));
+  assert.equal(stored.life_stage_code, '05');
+  assert.deepEqual(stored.available_life_stages, ['Yearling']);
+  for (const extra of [
+    { life_stage_code: '99' }, { life_stage_code: 'constructor' }, { life_stage_code: '004' },
+    { original_file_name: 'fish_04.jpg' }, { original_file_name: '98_20181126_1285_J01.JPG' },
+    { original_file_name: '98_20181126_1285_01_001_99_01_01_00.jpg' },
+    { original_file_name: '98_20181126_1285_01_001_04_01_01_00_extra.jpg' },
+    { sample_id: '98_20181126_9999' }, { program: 'LRS' },
+    { asset_kind: 'processed_abundance_count' }, { asset_kind: 'jar_label_image' },
+    { asset_kind: 'field_sheet_pdf' }
+  ]) {
+    const normalized = archive.normalizeItem(item(2, { ...photo, ...extra }));
+    assert.deepEqual(normalized.available_life_stages, [], JSON.stringify(extra));
+  }
+  const recordedStages = ['Egg'];
+  assert.deepEqual(archive.normalizeItem(item(3, {
+    ...photo, available_life_stages: recordedStages
+  })).available_life_stages, ['Egg', 'Young-of-year']);
+  assert.deepEqual(recordedStages, ['Egg']);
+});
+
 test('environmental filters show only samples with the requested recorded variable without exposing values', () => {
   const rows = [
     archive.normalizeItem(item(1, { sample_id: 'S1', asset_kind: 'environmental_data', available_variables: ['mean_temperature_c', 'mean_ph'] })),
@@ -104,6 +171,28 @@ test('environmental filters show only samples with the requested recorded variab
   assert.equal(selected.length, 1);
   assert.equal(selected[0].mean_ph, undefined);
   assert.equal(archive.filterDatabaseItems(rows, 'environmental', { variable: 'mean_salinity_psu' }).length, 0);
+});
+
+test('catalog names and old cached young-of-year labels normalize consistently', () => {
+  const row = archive.normalizeItem(item(1, { common_name: 'WHITE PERCH',
+    available_life_stages: ['Young of the year', 'Young-of-the-year', 'Young-of-year'] }));
+  assert.equal(row.common_name, 'White Perch');
+  assert.deepEqual(row.available_life_stages, ['Young-of-year']);
+  assert.equal(archive.filterImageItems([row], { lifeStage: 'Young of the year' }).length, 1);
+  assert.equal(archive.filterImageItems([row], { species: 'white perch', lifeStage: 'Young-of-year' }).length, 1);
+  assert.deepEqual(archive.normalizeItem(row), row);
+});
+
+test('river-distance ranges include their bounds and zero, exclude unlocated rows, and apply to both databases', () => {
+  const biological = [null, 0, 12.5, 23].map((river_mile, index) => archive.normalizeItem(item(index, { river_mile })));
+  const environmental = biological.map(row => ({ ...row, asset_kind: 'environmental_data' }));
+  for (const [scope, rows] of [['biological', biological], ['environmental', environmental]]) {
+    assert.equal(archive.filterDatabaseItems(rows, scope).length, 4);
+    assert.deepEqual(archive.filterDatabaseItems(rows, scope, { riverMileStart: 0, riverMileEnd: 0 }), [rows[1]]);
+    assert.deepEqual(archive.filterDatabaseItems(rows, scope, { riverMileStart: '12.5', riverMileEnd: '23' }), rows.slice(2));
+    assert.deepEqual(archive.filterDatabaseItems(rows, scope, { riverMileStart: '23', riverMileEnd: '12.5' }), []);
+  }
+  assert.deepEqual(archive.filterImageItems(biological, { riverMileEnd: '12.5' }), biological.slice(1, 3));
 });
 
 test('unclassified uploads stay internal; missing uploads cannot be requested', () => {
@@ -186,10 +275,145 @@ function guiHelpers(client) {
     renderAdminRequestRows = () => {};
     resetAdminRequestReport = () => {};
     setLoginStatus = (message) => { globalThis.loginStatus = message; };
-    globalThis.helpers = { state, loadAdminRequests, signOutAdminUser, deleteAdminRequest, adminDeleteButton, getLoginStatus: () => globalThis.loginStatus, variablesForSource, emptyLiveData, sumRecordCounts, MAP_BASEMAPS, DEFAULT_BASEMAP, mainRequestItems, databasePageItems, renderRiverRegionReferences, riverRegionHeatLevels, riverRegionReferenceSvg };
+    globalThis.helpers = { state, loadAdminRequests, signOutAdminUser, deleteAdminRequest, adminDeleteButton, getLoginStatus: () => globalThis.loginStatus, variablesForSource, emptyLiveData, sumRecordCounts, MAP_BASEMAPS, DEFAULT_BASEMAP, mainRequestItems, databasePageItems, renderRiverRegionReferences, riverRegionHeatLevels, riverRegionReferenceSvg, populateFilters, renderDatabaseAvailability, transferCatalogImageSelection, sortLifeStages, insertDemoDataRequest, demoSupabaseKey, environmentalVariableLabel, riverDistanceOptions, regionFilterOptions, buildIssueReportDraft, matchSiteSearchItem };
   `, context);
-  return { ...context, panel };
+  return { ...context, panel, evaluate: (code) => vm.runInContext(code, context) };
 }
+
+test('image catalog stage options filter exact request IDs and transfer the stage to Biological Database', () => {
+  const context = guiHelpers(adminClient());
+  const controls = new Map();
+  for (const prefix of ['bio', 'catalog']) {
+    for (const field of ['species', 'life-stage', 'data-type', 'type', 'program', 'region', 'sample', 'year-start', 'year-end', 'availability', 'river-mile-start', 'river-mile-end']) {
+      controls.set(`${prefix}-${field}`, { value: 'all', options: [{ value: 'all' }],
+        replaceChildren() { this.options = []; }, appendChild(option) { this.options.push(option); } });
+    }
+  }
+  context.document.getElementById = id => controls.get(id) || null;
+  context.document.querySelectorAll = () => [];
+  context.evaluate('globalThis.Option = function(text, value) { this.textContent = text; this.value = value; }; renderDatabaseAvailability = () => {};');
+  const rows = ['04', '06', '07'].map((code, i) => archive.normalizeItem(item(i, {
+    life_stage_code: code
+  })));
+  const maps = archive.buildMapRows(rows);
+  Object.assign(context.helpers.state, { demoRows: rows, biologicalRows: maps.biological, environmentalRows: [],
+    data: { ...context.helpers.emptyLiveData(), sampling_image_catalog: rows } });
+  context.helpers.populateFilters();
+  assert.deepEqual(controls.get('catalog-life-stage').options.map(option => option.value),
+    ['all', 'Young-of-year', 'Older than yearling', 'Yearling or older']);
+  controls.get('catalog-life-stage').value = 'Young-of-year';
+  assert.deepEqual(Array.from(context.helpers.mainRequestItems('catalog'), row => row.catalog_id), [rows[0].catalog_id]);
+  context.helpers.transferCatalogImageSelection();
+  assert.equal(controls.get('bio-life-stage').value, 'Young-of-year');
+  assert.deepEqual(Array.from(context.helpers.mainRequestItems('biological'), row => row.catalog_id), [rows[0].catalog_id]);
+});
+
+test('Biological Database reports available fish images independently of count records and ID prefixes', () => {
+  const context = guiHelpers(adminClient());
+  const controls = new Map();
+  for (const id of ['bio-availability-table', 'bio-page-previous', 'bio-page-next', 'bio-select-all']) {
+    controls.set(id, { replaceChildren() {}, setAttribute() {} });
+  }
+  context.document.getElementById = id => controls.get(id) || null;
+  context.document.querySelector = () => ({ querySelector: () => null });
+  context.evaluate(`renderDatabaseCategories = () => {}; createDatabaseAvailabilityTable = () => ({});
+    renderSummaryStrip = (_id, items) => { globalThis.summary = items; };`);
+  context.helpers.state.demoRows = [
+    item(1, { asset_kind: 'processed_abundance_count' }),
+    item(2), item(3, { catalog_id: 'asset:available-photo' }), item(4, { available: false }),
+    item(5, { asset_kind: 'jar_label_image' }), item(6, { metadata_linked: false }),
+    item(7, { asset_kind: 'environmental_data' })
+  ].map(archive.normalizeItem);
+  context.helpers.renderDatabaseAvailability('biological');
+  assert.equal(context.evaluate("summary.find(([label]) => label === 'Available Fish Images')[1]"), 2);
+  assert.equal(context.evaluate("summary.find(([label]) => label === 'Count Records')[1]"), 1);
+  assert.equal(context.evaluate("summary.some(([label]) => label === 'Uploaded Files')"), false);
+});
+
+test('distance and region labels preserve database filter values and show both units plus region identity', () => {
+  const helpers = guiHelpers(adminClient()).helpers;
+  const rows = [archive.normalizeItem(item(1, { river_mile: 0, river_region_number: 0, river_region_name: 'Battery' })),
+    archive.normalizeItem(item(2, { river_mile: 1, river_region_number: 1, river_region_name: 'Yonkers' })),
+    archive.normalizeItem(item(3, { river_mile: null, river_region_number: 1, river_region_name: 'Yonkers' }))];
+  const distances = helpers.riverDistanceOptions(rows);
+  assert.equal(distances.length, 2);
+  assert.equal(distances[0].value, '0');
+  assert.equal(distances[1].value, '1');
+  assert.equal(distances[1].label, '1 mi / 1.609 km');
+  const regions = helpers.regionFilterOptions(rows);
+  assert.equal(regions.length, 2);
+  assert.equal(regions[0].value, 'Battery');
+  assert.equal(regions[0].label, 'Region 0: Battery (BT)');
+  assert.equal(regions[1].label, 'Region 1: Yonkers (YK)');
+  assert.equal(helpers.regionFilterOptions([archive.normalizeItem(item(4, {
+    river_region_name: 'Unassigned', river_region_number: null, river_mile: null
+  }))])[0].label, 'Unassigned');
+  assert.equal(helpers.environmentalVariableLabel('mean_temperature_c'), 'Water temperature (°C)');
+  assert.equal(helpers.environmentalVariableLabel('mean_conductivity_us_cm'), 'Conductivity (µS/cm)');
+});
+
+test('request submission retrieves a public key when a saved catalog loaded without browser configuration', async () => {
+  const context = guiHelpers(adminClient());
+  context.window.HRBMP_CONFIG.publishableKey = '';
+  let discoveries = 0;
+  const posts = [];
+  context.window.HRBMPArchive = { ...archive, fetchPublishableKey: async (url) => {
+    discoveries++;
+    return archive.fetchPublishableKey(url, async () => ({ ok: true, json: async () => ({ publishableKey: publicTestKey }) }));
+  } };
+  context.window.testFetch = async (url, options) => { posts.push({ url, options }); return { ok: true, text: async () => '' }; };
+  context.evaluate('globalThis.fetch = (...args) => window.testFetch(...args);');
+  await context.helpers.insertDemoDataRequest(context.helpers.demoSupabaseKey(), { request_id: 'TEST_ONLY' });
+  assert.equal(discoveries, 1);
+  assert.equal(posts.length, 1);
+  assert.equal(posts[0].options.headers.apikey, publicTestKey);
+  assert.deepEqual(JSON.parse(posts[0].options.body), { request_id: 'TEST_ONLY' });
+  assert.equal(context.helpers.demoSupabaseKey(), publicTestKey);
+  await context.helpers.insertDemoDataRequest(context.helpers.demoSupabaseKey(), { request_id: 'SECOND_TEST' });
+  assert.equal(discoveries, 1);
+  context.window.HRBMP_CONFIG.publishableKey = 'invalid configured value';
+  assert.equal(context.helpers.demoSupabaseKey(), publicTestKey);
+});
+
+test('a failed or privileged key discovery cannot send a data request', async () => {
+  for (const response of [{ ok: false }, { ok: true, json: async () => ({ publishableKey: 'sb_secret_test' }) }]) {
+    const context = guiHelpers(adminClient());
+    context.window.HRBMPArchive = { ...archive, fetchPublishableKey: url => archive.fetchPublishableKey(url, async () => response) };
+    context.window.testFetch = () => { assert.fail('No request may be posted without a public key'); };
+    context.evaluate('globalThis.fetch = (...args) => window.testFetch(...args);');
+    await assert.rejects(context.helpers.insertDemoDataRequest('', {}), /configured|invalid/);
+  }
+});
+
+test('issue reports prepare an encoded email draft with a plain-text fallback and reject incomplete input', () => {
+  const { buildIssueReportDraft } = guiHelpers(adminClient()).helpers;
+  const report = buildIssueReportDraft({ type: 'Issue', page: 'Biological Data Request', name: 'Test Visitor',
+    email: 'visitor@example.invalid', subject: 'API error & filters?\nSecond line',
+    message: 'The request failed with 401.\nDetails: x=1&y=2 #demo' });
+  const mail = new URL(report.href);
+  assert.equal(mail.protocol, 'mailto:');
+  assert.equal(mail.pathname, 'chengxue.li@stonybrook.edu');
+  assert.equal(mail.searchParams.get('subject'), '[HRBMP Issue] API error & filters? Second line');
+  assert.match(mail.searchParams.get('body'), /Related page: Biological Data Request/);
+  assert.ok(mail.searchParams.get('body').includes('x=1&y=2 #demo'));
+  assert.match(report.text, /To: chengxue.li@stonybrook.edu\nSubject:/);
+  assert.match(report.text, /visitor@example.invalid/);
+  assert.throws(() => buildIssueReportDraft({ subject: 'Subject only' }), /subject and message/);
+  assert.throws(() => buildIssueReportDraft({ subject: 'A', message: 'B', email: 'invalid-email' }), /valid email/);
+  assert.match(buildIssueReportDraft({ subject: 'A', message: 'B' }).text, /Email: Not provided/);
+});
+
+test('portal search prioritizes the requested section over a child profile with the same prefix', () => {
+  const { matchSiteSearchItem } = guiHelpers(adminClient()).helpers;
+  const child = { normalizedLabel: 'fish tales alewife', normalizedShortLabel: 'alewife', searchText: 'fish tales alewife' };
+  const parent = { normalizedLabel: 'educational materials fish tales', normalizedShortLabel: 'fish tales', searchText: 'educational materials fish tales' };
+  const items = [child, parent];
+  assert.equal(matchSiteSearchItem(items, 'fish tales'), parent);
+  assert.equal(matchSiteSearchItem(items, 'alewife'), child);
+  assert.equal(matchSiteSearchItem(items, 'fish tales alewife'), child);
+  assert.equal(matchSiteSearchItem(items, 'materials tales'), parent);
+  assert.equal(matchSiteSearchItem(items, 'no such section'), undefined);
+});
 
 function adminClient({ session = { user: { email: 'admin@example.invalid' } }, authorized = true,
   authorizationError = null, rows = [], readRows = null } = {}) {
@@ -485,7 +709,7 @@ test('availability pages each retain one semantic heading in the shared green up
   for (const [id, title] of [
     ['biological-database', 'Biological Database'],
     ['environmental-database', 'Environmental Database'],
-    ['sampling-image-catalog', 'Sampling Image Catalog']
+    ['sampling-image-catalog', 'Specimen Image Catalog']
   ]) {
     const start = html.indexOf(`id="${id}"`);
     const page = html.slice(start, html.indexOf('</section>', start));
@@ -520,15 +744,16 @@ test('data-type groups contain only real records and distinguish available items
   assert.deepEqual(archive.groupItemsByDataType([]), []);
 });
 
-test('Light Reference uses the key-free street source and styles only raster tiles', () => {
+test('Light Gray Canvas uses Esri tiles while Streets retains OpenStreetMap', () => {
   const { MAP_BASEMAPS, DEFAULT_BASEMAP } = guiHelpers(adminClient()).helpers;
   assert.equal(DEFAULT_BASEMAP, 'street');
   assert.equal(MAP_BASEMAPS.street.url, 'https://tile.openstreetmap.org/{z}/{x}/{y}.png');
-  assert.equal(MAP_BASEMAPS.light.url, MAP_BASEMAPS.street.url);
-  assert.equal(MAP_BASEMAPS.light.options.className, 'light-reference-tiles');
-  assert.match(MAP_BASEMAPS.light.options.attribution, /openstreetmap.org\/copyright/);
+  assert.equal(MAP_BASEMAPS.light.url, 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}');
+  assert.equal(MAP_BASEMAPS.light.options.maxZoom, 16);
+  assert.equal(MAP_BASEMAPS.light.options.className, undefined);
+  assert.match(MAP_BASEMAPS.light.options.attribution, /Esri/);
   assert.doesNotMatch(fs.readFileSync('gui/app.js', 'utf8'), /basemaps\.cartocdn\.com/);
-  assert.match(fs.readFileSync('gui/style.css', 'utf8'), /\.light-reference-tiles \.leaflet-tile\s*\{\s*filter: grayscale\(1\)/);
+  assert.equal(MAP_BASEMAPS.light.label, 'Light Gray Canvas');
 });
 
 test('all three catalog/database maps stay visible above availability tables with Street Map selected and ArcGIS retained', () => {
@@ -539,8 +764,8 @@ test('all three catalog/database maps stay visible above availability tables wit
     const page = html.slice(start, end);
     assert.equal(page.includes('<details'), false);
     assert.ok(page.indexOf(`id="${prefix}-map"`) < page.indexOf('class="database-availability"'));
-    assert.match(page, /value="street" selected>Street Map/);
-    assert.match(page, /value="satellite">ArcGIS Satellite Imagery/);
+    assert.match(page, /value="street" selected>Streets/);
+    assert.match(page, /value="satellite">Imagery/);
     assert.equal(page.split(`id="${prefix}-map"`).length - 1, 1);
   }
   assert.match(fs.readFileSync('gui/app.js', 'utf8'), /server\.arcgisonline\.com\/ArcGIS\/rest\/services\/World_Imagery\/MapServer\/tile/);
@@ -618,6 +843,19 @@ test('a fresh saved catalog displays totals without any live catalog request', a
   assert.equal(gui.state.demoApiLoaded, true);
   assert.equal(gui.elements.get('count-events').textContent, '1');
   assert.match(gui.elements.get('snapshot-date').textContent, /Last checked/);
+});
+
+test('a previously saved catalog with empty stage lists gains filename stages without a network request', async () => {
+  let requests = 0;
+  const raw = item(1, { sample_id: '98_20181126_1285', life_stage_code: null, available_life_stages: [],
+    original_file_name: '98_20181126_1285_01_001_04_01_01_00.jpg' });
+  const cache = { readSnapshot: () => null, readCatalog: async () => ({ fetchedAt: new Date().toISOString(), items: [raw] }), isFresh: () => true };
+  const gui = cachedGui(cache, async () => { requests++; return []; });
+  await gui.initializeArchive();
+  assert.equal(requests, 0);
+  assert.equal(gui.state.demoRows[0].life_stage_code, '04');
+  assert.deepEqual(archive.filterImageItems(gui.state.demoRows, { lifeStage: 'Young-of-year' }).map(row => row.catalog_id), [raw.catalog_id]);
+  assert.deepEqual(raw.available_life_stages, []);
 });
 
 test('fresh saved totals keep the homepage fast even if full-catalog storage is unavailable', async () => {
@@ -765,9 +1003,9 @@ test('river region totals use the corresponding catalog and count available phot
   const bio = panels.get('bio-region-reference').innerHTML;
   const env = panels.get('env-region-reference').innerHTML;
   const images = panels.get('catalog-region-reference').innerHTML;
-  assert.match(bio, /Battery \(BT\), river miles 0-11: 1 biological record/);
-  assert.match(env, /Albany \(AL\), river miles 125-152: 1 environmental record/);
-  assert.match(images, /Battery \(BT\), river miles 0-11: 1 available image/);
+  assert.match(bio, /Battery \(BT\), river miles 0–11: 1 biological record/);
+  assert.match(env, /Albany \(AL\), river miles 125–152: 1 environmental record/);
+  assert.match(images, /Battery \(BT\), river miles 0–11: 1 available image/);
   assert.match(images, />1<tspan[^>]*> image<\/tspan>/);
   for (const [prefix, panel] of [['bio', bio], ['env', env], ['catalog', images]]) {
     assert.equal((panel.match(/class="river-region-segment"/g) || []).length, 13);
@@ -818,4 +1056,21 @@ test('regional heatmaps color equal counts alike and distinguish zero from pendi
   assert.match(pending, /count not yet loaded/);
   assert.doesNotMatch(pending, /class="river-region-legend"/);
   assert.doesNotMatch(pending, />0<tspan/);
+});
+
+test('region shading remains ordered in grayscale and every numeric label meets normal-text contrast', () => {
+  const levels = guiHelpers(adminClient()).helpers.riverRegionHeatLevels(100);
+  const luminance = (hex) => {
+    const rgb = hex.slice(1).match(/../g).map(value => parseInt(value, 16) / 255)
+      .map(value => value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4);
+    return rgb[0] * 0.2126 + rgb[1] * 0.7152 + rgb[2] * 0.0722;
+  };
+  let previous = Infinity;
+  for (const level of levels) {
+    const background = luminance(level.fill), foreground = luminance(level.text);
+    assert.ok(background < previous, 'higher counts must have darker shades');
+    assert.ok((Math.max(background, foreground) + 0.05) / (Math.min(background, foreground) + 0.05) >= 4.5,
+      'numbers must remain readable independently of hue');
+    previous = background;
+  }
 });

@@ -9,8 +9,10 @@ fields, routine budget details, or repeated overview paragraphs.
 ## Funding and dates
 
 The Research menu opens separate Current Research and Previous Research tabs.
-Within each, projects run newest to oldest by documented project start or award
-announcement date. Year-only dates retain their precision and follow dated
+Current Research leads with the fish digital archive, followed by the habitat
+dynamics and PFAS projects. Remaining current projects and all previous projects
+run newest to oldest by documented project start or award announcement date.
+Year-only dates retain their precision and follow dated
 awards from the same year. Undated foundational projects are placed last;
 a publication date is not substituted for an award date.
 
@@ -41,7 +43,7 @@ different facts. The public heading now says **Resumed June 2023**.
 
 - [NYSDEC](https://dec.ny.gov/nature/animals-fish-plants/hudson-delaware-marine-fisheries/hudson-river-fish-community-and-ecosystem-monitoring) confirms that it restarted the FJS in 2023 through Normandeau and the Chen Lab.
 - [Normandeau's account](https://www.normandeau.com/legacy-project-leads-to-continued-surveying-on-the-hudson-river/) explicitly attributes 2023 and 2024 survey funding to NYSDEC, and new 2025 funding to the Hudson River Foundation / HREMP.
-- [Stony Brook's active contract record](https://researchconnect.stonybrook.edu/en/projects/hudson-river-fall-juvenile-survey-2/) identifies Yong Chen as PI and Normandeau as the direct sponsor, April 1, 2025–March 31, 2027. These are contract dates, not the date the survey resumed. The user requested omission of the award-partner field from the GUI.
+- [Stony Brook's active contract record](https://researchconnect.stonybrook.edu/en/projects/hudson-river-fall-juvenile-survey-2/) identifies Yong Chen as PI and Normandeau as the direct sponsor, April 1, 2025–March 31, 2027. These are contract dates, not the date the survey resumed. The GUI identifies Normandeau Associates as a project partner.
 - The [earlier SBU contract](https://you.stonybrook.edu/somas/2023/11/30/november-2023-news-and-press-from-somas/) covered April 15, 2023–January 31, 2025. Its budget is not assigned to the newer award.
 
 The Foundation's general HREMP page also refers to DEC-funded fisheries surveys
@@ -83,7 +85,8 @@ Searches covered Chen Lab's [publications page](https://you.stonybrook.edu/chenl
 [ORCID works](https://orcid.org/0000-0003-0655-3864), institutional research
 records, Crossref DOI metadata, and publisher pages. Inclusion requires a
 published or accepted DOI record and an identifiable HRBMP/Hudson research
-connection. Related conceptual monitoring work is labeled separately.
+connection. The Engineering framework paper is also included; its scope is
+documented below. Unpublished manuscripts have a separate status section.
 This is a comprehensive checked list within that scope and review date, not a
 guarantee that unindexed, newly accepted, or unpublished work has been captured.
 
@@ -104,16 +107,16 @@ guarantee that unindexed, newly accepted, or unpublished work has been captured.
 | 2023 | [10.1016/j.gecco.2023.e02405](https://doi.org/10.1016/j.gecco.2023.e02405) | Striped bass spawning responses. |
 | 2023 | [10.3389/fmars.2022.1077997](https://doi.org/10.3389/fmars.2022.1077997) | Ichthyoplankton community changes; published January 2023 despite 2022 in DOI. |
 
-The separately labeled framework paper is
+The framework paper is
 [10.1016/j.eng.2026.09.007](https://doi.org/10.1016/j.eng.2026.09.007),
-Chen, Arsenault, Rokosz, and Costigan (2026), *Engineering*, advance online
-publication. The [publisher record](https://www.engineering.org.cn/engi/EN/10.1016/j.eng.2026.09.007)
+Chen, Arsenault, Rokosz, and Costigan (2026), *Engineering*, in press, corrected
+proof. The [publisher record](https://www.engineering.org.cn/engi/EN/10.1016/j.eng.2026.09.007)
 confirms the citation; it is not represented as a verified empirical HRBMP analysis.
 
 The bibliography uses year sections from newest to oldest, then descending
 journal publication dates within each year. Month-only dates retain their
-original precision. The related framework paper is labeled within its year
-section and uses the publisher’s November 3, 2026 online-first date.
+original precision. The framework paper appears within its year section
+and uses the publisher’s November 3, 2026 online-first date.
 Citation years use the journal volume when assigned. Accepted/in-press and
 online-first records are marked accordingly. DOI identifiers are unique;
 a DOI's embedded year alone is not a publication date. Three manuscript citations
@@ -137,5 +140,18 @@ Unrelated Gulf of Maine and Chinese-estuary studies were screened out.
    with multispecies dynamics: Development of an end-to-end ecosystem model for
    the Hudson River Estuary–New York Bight.* Under review.
 3. Chen, Y., Rokosz, K., Arsenault, S., Yin, J., Yang, X., Praisner, S., Li, Y.,
-   & Li, C. *When monitoring stops: environmental risks after industrial closure.*
-   Under review.
+   & Li, C. *Governing ecological monitoring after industrial closure in estuaries
+   and coastal waters.* Marine Policy, under review. Title and journal corrected
+   from the user's December 1, 2026 review; no DOI or publication date is implied.
+
+### December 1, 2026 display review
+
+The public research cards use New York Sea Grant as the concise sponsor label;
+the source records above retain NOAA's funding role. Agency labels omit trailing
+periods. The FJS card spells out New York State Department of Environmental
+Conservation and identifies Normandeau Associates as a project partner, without
+assigning an unverified co-PI role. One official source link per project is kept.
+The PFAS objective expands the acronym and names Striped Bass; the shad objective
+names American Shad. Dates retain their documented precision rather than adding
+unverified months to year-only awards. Two-author citations include the comma
+before the ampersand; the Engineering paper no longer has a separate context badge.

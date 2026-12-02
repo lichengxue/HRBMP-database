@@ -95,3 +95,21 @@ test('supplementary portal offers complete PDF and original PowerPoint pairs wit
   }
   assert.ok(html.includes('data-tab-link="education-supplementary"'));
 });
+
+test('matching print option opens the supplied worksheet PDF and offers its unchanged Word source', () => {
+  const worksheet = JSON.parse(fs.readFileSync('gui/teaching-materials/matching-worksheet.json', 'utf8'));
+  const start = html.indexOf('id="activity-match-fish"');
+  const page = html.slice(start, html.indexOf('id="education-supplementary"', start));
+  assert.equal(worksheet.pages, 1);
+  assert.equal(worksheet.source_sha256, worksheet.docx.sha256);
+  for (const format of ['pdf', 'docx']) {
+    const file = fs.readFileSync(path.join('gui', worksheet[format].path));
+    assert.equal(file.length, worksheet[format].bytes);
+    assert.equal(crypto.createHash('sha256').update(file).digest('hex'), worksheet[format].sha256);
+    assert.ok(page.includes(`href="${worksheet[format].path}"`));
+    assert.equal(file.subarray(0, format === 'pdf' ? 5 : 2).toString(), format === 'pdf' ? '%PDF-' : 'PK');
+  }
+  assert.ok(page.includes(`href="${worksheet.pdf.path}" target="_blank" rel="noopener">Print worksheet (PDF)</a>`));
+  assert.ok(page.includes(`href="${worksheet.docx.path}" download>Download Word worksheet</a>`));
+  assert.ok(!page.includes('data-print-activity'));
+});

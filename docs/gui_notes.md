@@ -6,7 +6,7 @@ SPASAM-MSE website structure. It has a homepage and tabbed sections for:
 - Program Description
 - Biological Database
 - Environmental Database
-- Sampling Image Catalog
+- Specimen Image Catalog
 - Research (Current Research, Previous Research, and Publications)
 - Educational Materials
 - Photo Gallery
@@ -44,7 +44,9 @@ These files are exported from SQLite by `scripts/03_export_gui_data.R`.
 - Uses one green uppercase title on each biological, environmental, and
   sampling-image availability page.
 - Organizes Program Description navigation into a Program Overview plus the
-  six HRBMP survey subtabs listed on the official HRBMP surveys page.
+  six survey links that open their official HRBMP StoryMaps directly. The Program
+  Overview contains the survey introduction and links; implementation workflow
+  text and numbered schema cards are omitted.
 - Omits the unused SQLite metadata catalog, empty dataset/variable tables,
   zero metadata counters, and local Metadata JSON link from the public Program
   Overview. Live availability continues to use the Supabase archive.
@@ -91,12 +93,15 @@ These files are exported from SQLite by `scripts/03_export_gui_data.R`.
   curriculum, classroom materials, outreach activities, Hudson River photos,
   field sampling photos, sample warehouse photos, and lab sample processing
   photos. A separate Research menu opens Current Research, Previous Research, and Publications.
-  Current Research and Previous Research have separate page routes; each
-  orders dated projects newest first, and uses official titles, funding agencies, PI/co-PI roles, and concise objectives. The FJS heading
+  Current Research and Previous Research have separate page routes. Current
+  Research leads with the fish digital archive, then habitat dynamics and PFAS;
+  remaining projects are newest first. Both pages use official titles, funding
+  agencies, PI/co-PI roles, and concise objectives. The FJS heading
   identifies the 2023 restart; its funding text distinguishes NYSDEC in 2023–2024
-  from HRF/HREMP support reported for 2025. No contract-partner field is shown;
+  from HRF/HREMP support reported for 2025. Normandeau Associates is identified
+  as the FJS project partner;
   the microplastics project is labeled only by its known 2025 seed award.
-  Publications includes 14 verified HRBMP papers and one separately labeled
+  Publications includes 14 verified HRBMP papers and one
   monitoring-framework paper, grouped beneath descending year headings and
   ordered newest first within each year. The old Ongoing Projects URL redirects to
   Current Research. Sources, dates, and inclusion rules are documented in
@@ -221,3 +226,17 @@ A valid fish-photo filename is classified as other when its sample and taxon
 code have no matching processed sample-taxon row. This indicates an unmatched
 metadata link, not zero abundance or confirmed species identification. Review
 the source records and images before assigning metadata.
+
+## December 1, 2026 review
+
+Availability and request-form refinements, including survey terminology, distance
+filters, basemap sources, region-reference limitations, and the missing-key
+submission fix, are documented in `live_supabase_gui.md`. Research edits and
+manuscript status are documented in `hrbmp_research_sources.md`.
+
+The History page embeds the public HRBMP StoryMap. Topic links and history
+submenu choices select its verified heading nodes with `#ref-n-...` anchors.
+The direct full-story link remains available for small screens. Survey URLs were
+extracted from their six official HRBMP survey pages on December 1, 2026.
+The embed uses Esri’s standard iframe approach:
+https://doc.esri.com/en/arcgis-storymaps/latest/reference/standard-embedding.html

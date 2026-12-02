@@ -68,6 +68,34 @@ J01       = jar number/code
 The protocol notes that taxon codes should always be three digits. For example,
 taxon code `1` becomes `001`.
 
+## Life-Stage Codes
+
+The `LIFE.STAGE` entries in the local `FJS_data_dictionary.xlsx` define these
+codes. Photo filenames use the same codes padded to two digits.
+
+| Filename code | Life stage |
+| --- | --- |
+| `00` | Unidentified |
+| `01` | Egg |
+| `02` | Yolk-sac larvae |
+| `03` | Post-yolk-sac larvae |
+| `04` | Young-of-year |
+| `05` | Yearling |
+| `06` | Older than yearling |
+| `07` | Yearling or older |
+
+The portal displays the dictionary's `YOUNG OF THE YEAR` as `Young-of-year`.
+
+For example, `98_20181126_1285_01_001_04_01_01_00.jpg` identifies a
+young-of-the-year specimen. The jar can be numeric (`01`) or prefixed with `J`
+(`J01`), and a final source-sequence segment (`00` here) is optional.
+
+The catalog maps stored FJS fish-image life-stage codes to these stage names.
+When the stored code is empty, it reads the code from a complete, recognized
+fish-image filename matching the linked sample. Existing recorded stage coverage
+is preserved. Unknown codes and unrecognized filenames receive no inferred stage.
+Codes `06` and `07` retain their dictionary meanings; neither implies adulthood.
+
 ## Asset Types
 
 Sample jar label image:

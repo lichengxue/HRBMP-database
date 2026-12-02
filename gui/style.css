@@ -319,6 +319,10 @@ select {
   font-size: 2.15rem;
 }
 
+.page-shell h1[tabindex="-1"]:focus {
+  outline: none;
+}
+
 .portal-version {
   width: fit-content;
   margin: 10px 0 0;
@@ -701,7 +705,8 @@ textarea {
 
 .login-form label,
 .issue-form label,
-.data-request-form label {
+.data-request-form label,
+.issue-form label {
   display: grid;
   gap: 6px;
   color: var(--muted);
@@ -715,7 +720,10 @@ textarea {
 .issue-form textarea,
 .data-request-form input,
 .data-request-form select,
-.data-request-form textarea {
+.data-request-form textarea,
+.issue-form input,
+.issue-form select,
+.issue-form textarea {
   width: 100%;
 }
 
@@ -729,6 +737,48 @@ textarea {
   gap: 10px;
   line-height: 1.45;
   padding: 12px;
+}
+
+.data-request-form label {
+  font-size: 0.95rem;
+}
+
+.data-request-form input,
+.data-request-form select,
+.data-request-form textarea {
+  font-size: 1rem;
+  line-height: 1.5;
+  padding: 10px 12px;
+}
+
+.form-required-note,
+.map-reference-note {
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+#issue-draft-actions:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.layer-option small {
+  display: block;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  margin-top: 4px;
+}
+
+.storymap-embed {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  display: block;
+  height: 75vh;
+  min-height: 520px;
+  width: 100%;
 }
 
 .data-request-form .policy-acknowledgment input {
@@ -1216,7 +1266,7 @@ textarea {
 
 .secondary-button {
   min-height: 40px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--line);
   border-radius: 6px;
   color: var(--ink);
   background: #ffffff;
@@ -1298,7 +1348,7 @@ textarea {
 
 .access-tier-card {
   padding: 14px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--line);
   border-radius: 8px;
   background: var(--surface-soft);
 }
@@ -2661,10 +2711,6 @@ tbody tr:hover {
 
 .leaflet-container {
   font-family: Arial, Helvetica, sans-serif;
-}
-
-.light-reference-tiles .leaflet-tile {
-  filter: grayscale(1) brightness(1.06) contrast(0.85);
 }
 
 .leaflet-popup-content {
