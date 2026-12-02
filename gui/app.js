@@ -922,6 +922,7 @@ document.addEventListener('DOMContentLoaded', () => {
   organizeFieldSamplingGallery();
   organizeLabSampleProcessingGallery();
   initTabs();
+  initNavigationMenus();
   bindFishTalesSearch();
   state.data = emptyLiveData();
   state.ready = true;
@@ -931,6 +932,118 @@ document.addEventListener('DOMContentLoaded', () => {
   initializeArchive();
   window.lucide?.createIcons();
 });
+
+function initNavigationMenus() {
+  const navigation = document.querySelector('.tab-nav');
+  if (!navigation) return;
+  const menus = new Map();
+  navigation.querySelectorAll('.nav-dropdown, .nav-subitem').forEach((node, index) => {
+    const trigger = node.querySelector(':scope > a');
+    const panel = node.querySelector(':scope > .nav-submenu, :scope > .nav-nested-submenu');
+    if (!trigger || !panel) return;
+    panel.id ||= `navigation-submenu-${index + 1}`;
+    trigger.setAttribute('aria-controls', panel.id);
+    trigger.setAttribute('aria-expanded', 'false');
+    menus.set(node, { node, trigger, panel, pinned: false, timer: null });
+  });
+
+  function close(menu) {
+    clearTimeout(menu.timer);
+    menu.pinned = false;
+    menu.node.classList.remove('menu-open');
+    menu.trigger.setAttribute('aria-expanded', 'false');
+    menus.forEach((child) => { if (child !== menu && menu.node.contains(child.node)) close(child); });
+  }
+
+  function position(menu) {
+    if (menu.node.classList.contains('nav-dropdown')) {
+      menu.panel.style.setProperty('--nav-menu-shift', '0px');
+      const bounds = menu.panel.getBoundingClientRect();
+      const shift = Math.max(12 - bounds.left, Math.min(0, window.innerWidth - 12 - bounds.right));
+      menu.panel.style.setProperty('--nav-menu-shift', `${shift}px`);
+      menu.panel.style.maxHeight = window.innerWidth <= 1060 ? `${Math.max(120, window.innerHeight - bounds.top - 12)}px` : '';
+    } else {
+      menu.node.classList.remove('menu-opens-left');
+      menu.panel.style.maxHeight = '';
+      if (window.innerWidth > 1060 && menu.panel.getBoundingClientRect().right > window.innerWidth - 12) {
+        menu.node.classList.add('menu-opens-left');
+      }
+      if (window.innerWidth > 1060) {
+        menu.panel.style.maxHeight = `${Math.max(100, window.innerHeight - menu.panel.getBoundingClientRect().top - 12)}px`;
+      }
+    }
+  }
+
+  function open(menu) {
+    clearTimeout(menu.timer);
+    menus.forEach((sibling) => {
+      if (sibling !== menu && sibling.node.parentElement === menu.node.parentElement) close(sibling);
+    });
+    menu.node.classList.add('menu-open');
+    menu.trigger.setAttribute('aria-expanded', 'true');
+    position(menu);
+  }
+
+  function scheduleClose(menu) {
+    clearTimeout(menu.timer);
+    if (menu.pinned || menu.node.contains(document.activeElement)) return;
+    menu.timer = setTimeout(() => close(menu), 350);
+  }
+
+  menus.forEach((menu) => {
+    menu.node.addEventListener('pointerenter', (event) => {
+      if (event.pointerType === 'touch') return;
+      const pinnedSibling = [...menus.values()].some((sibling) => sibling !== menu && sibling.pinned && sibling.node.parentElement === menu.node.parentElement);
+      if (!pinnedSibling) open(menu);
+    });
+    menu.node.addEventListener('pointerleave', () => scheduleClose(menu));
+    menu.node.addEventListener('focusout', (event) => {
+      if (!menu.node.contains(event.relatedTarget)) scheduleClose(menu);
+    });
+    menu.trigger.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowDown' || event.key === 'ArrowUp' || (event.key === 'ArrowRight' && menu.node.classList.contains('nav-subitem'))) {
+        event.preventDefault();
+        open(menu);
+        const links = menu.panel.querySelectorAll(':scope > a, :scope > .nav-subitem > a');
+        (event.key === 'ArrowUp' ? links[links.length - 1] : links[0])?.focus();
+      } else if (event.key === ' ') {
+        event.preventDefault();
+        menu.trigger.click();
+      }
+    });
+  });
+
+  navigation.addEventListener('click', (event) => {
+    if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const link = event.target.closest('a');
+    if (!link) return;
+    const menu = menus.get(link.parentElement);
+    if (menu?.trigger === link) {
+      if (menu.pinned) close(menu);
+      else {
+        open(menu);
+        menus.forEach((ancestor) => {
+          if (ancestor.node.contains(menu.node)) { clearTimeout(ancestor.timer); ancestor.pinned = true; }
+        });
+      }
+    } else menus.forEach(close);
+  });
+
+  document.addEventListener('pointerdown', (event) => {
+    if (!navigation.contains(event.target)) menus.forEach(close);
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    const active = [...menus.values()].find((menu) => menu.node.classList.contains('menu-open'));
+    if (!active) return;
+    event.preventDefault();
+    menus.forEach(close);
+    active.trigger.focus({ preventScroll: true });
+  });
+  window.addEventListener('resize', () => {
+    menus.forEach((menu) => { if (menu.node.classList.contains('menu-open')) position(menu); });
+  });
+}
 
 function initTabs() {
   const links = document.querySelectorAll('[data-tab-link]');
@@ -946,7 +1059,7 @@ function initTabs() {
     });
   });
 
-  function showTab(tabId, updateHash = true) {
+  function showTab(tabId, updateHash = true, focusHeading = true) {
     if (tabId === 'research-ongoing-projects' || tabId === 'current-projects' || tabId === 'previous-projects') {
       tabId = tabId === 'previous-projects' ? 'research-previous' : 'education-current-research';
       window.history.replaceState(null, '', `#${tabId}`);
@@ -978,7 +1091,7 @@ function initTabs() {
 
     window.requestAnimationFrame(() => {
       const heading = document.getElementById(nextId)?.querySelector('h1');
-      if (heading) {
+      if (heading && focusHeading) {
         heading.tabIndex = -1;
         heading.focus({ preventScroll: true });
       }
@@ -1170,7 +1283,7 @@ function initTabs() {
     link.addEventListener('click', (event) => {
       if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      showTab(link.dataset.tabLink);
+      showTab(link.dataset.tabLink, true, !link.matches('.nav-dropdown > a, .nav-subitem > a'));
     });
   });
 

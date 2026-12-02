@@ -240,3 +240,15 @@ The direct full-story link remains available for small screens. Survey URLs were
 extracted from their six official HRBMP survey pages on December 1, 2026.
 The embed uses Esri’s standard iframe approach:
 https://doc.esri.com/en/arcgis-storymaps/latest/reference/standard-embedding.html
+
+Navigation dropdowns now share one controller. Hovering opens a menu, with a
+350 ms grace period when the pointer leaves; invisible bridges cover the gaps
+between links and menus. Clicking keeps a menu open until an item is chosen,
+another menu is clicked, the user clicks outside navigation, or Escape is pressed.
+Arrow Down/Up enters a submenu, Tab moves through its links, and Escape returns
+focus to the main menu link. Clicking a section still opens its landing page.
+Nested menus open to the left when needed on desktop and expand within their
+parent on screens up to 1060 pixels wide. The old education-only positioning and
+mobile hiding rules have been removed. Browser verification covered slow gap
+crossings, nested selections, click dismissal, keyboard controls, and touch at
+1440, 1100, 1024, 820, and 390 pixel widths.

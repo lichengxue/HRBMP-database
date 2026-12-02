@@ -58,36 +58,6 @@
     document.documentElement.style.setProperty('--education-nav-height', `${height}px`);
   }
 
-  function bindEducationNavigation() {
-    const root = document.querySelector('.education-navigation');
-    if (!root) return;
-    const menu = root.querySelector('.nav-submenu');
-    function positionMenu() {
-      menu.style.left = '0px';
-      const rect = menu.getBoundingClientRect();
-      if (!rect.width) return;
-      const shift = Math.max(12 - rect.left, Math.min(0, innerWidth - 12 - rect.right));
-      menu.style.left = `${shift}px`;
-      if (innerWidth <= 760) menu.style.maxHeight = `${Math.max(160, innerHeight - rect.top - 12)}px`;
-      else menu.style.maxHeight = '';
-    }
-    root.addEventListener('mouseenter', positionMenu);
-    root.addEventListener('focusin', positionMenu);
-    root.querySelectorAll('.nav-subitem').forEach((item) => {
-      const nested = item.querySelector('.nav-nested-submenu');
-      function positionNested() {
-        positionMenu();
-        nested.classList.remove('education-menu-flipped');
-        const rect = nested.getBoundingClientRect();
-        if (innerWidth > 760 && rect.right > innerWidth - 12) nested.classList.add('education-menu-flipped');
-        const top = nested.getBoundingClientRect().top;
-        nested.style.maxHeight = innerWidth > 760 ? `${Math.max(100, innerHeight - top - 12)}px` : '';
-      }
-      item.addEventListener('mouseenter', positionNested);
-      item.addEventListener('focusin', positionNested);
-    });
-  }
-
   function bindSupplementaryPreviews() {
     const page = document.getElementById('education-supplementary');
     if (!page) return;
@@ -277,7 +247,6 @@
     window.addEventListener('resize', syncNavigationHeight);
     window.addEventListener('hrbmp-tab-change', syncNavigationHeight);
     bindSupplementaryPreviews();
-    bindEducationNavigation();
     window.addEventListener('beforeprint', prepareActivityPrint);
     window.addEventListener('afterprint', () => document.querySelectorAll('.activity-print-value').forEach((node) => node.remove()));
     if (!document.getElementById('survey-design-form')) return;

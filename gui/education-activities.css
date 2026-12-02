@@ -122,8 +122,6 @@
 .supplementary-pdf-frame { display: block; width: 100%; height: clamp(430px, 72vh, 900px); border: 1px solid var(--line); border-radius: 7px; background: #e9eeeb; }
 .supplementary-pdf-help { font-size: .84rem; color: #5a6d61; line-height: 1.5; }
 .activity-print-value { display: none; }
-.education-navigation > .nav-submenu { max-width: calc(100vw - 24px); }
-.education-navigation .education-menu-flipped { left: auto; right: calc(100% + 8px); }
 @media (max-width: 1000px) {
   .survey-layout { grid-template-columns: minmax(0, 1fr) 290px; gap: 18px; }
   .activity-panel { padding: 22px; }
@@ -132,9 +130,6 @@
   .juvenile-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 760px) {
-  .education-navigation > .nav-submenu { overflow-y: auto; overscroll-behavior: contain; }
-  .education-navigation .nav-nested-submenu { display: none !important; }
-  .education-navigation .nav-subitem > a::after { content: none; }
   .education-reading-page .site-nav { position: static; }
   .learning-activity-grid, .survey-layout { grid-template-columns: 1fr; }
   .survey-budget { position: static; grid-row: 1; max-height: none; overflow: visible; }
