@@ -7,9 +7,9 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
-  <link rel="stylesheet" href="style.css?v=1.2.7-navigation" />
-  <link rel="stylesheet" href="fish-tales.css?v=1.2.7" />
-  <link rel="stylesheet" href="education-activities.css?v=1.2.7-navigation" />
+  <link rel="stylesheet" href="style.css?v=1.2.8" />
+  <link rel="stylesheet" href="fish-tales.css?v=1.2.8" />
+  <link rel="stylesheet" href="education-activities.css?v=1.2.8" />
 </head>
 <body>
   <header class="site-nav">
@@ -174,7 +174,7 @@
             <div class="intro-block">
               <p class="eyebrow">Hudson River Biological Monitoring Program</p>
               <h1>HRBMP Data Portal</h1>
-            <p class="portal-version">Beta Version 1.2.7</p>
+            <p class="portal-version">Beta Version 1.2.8</p>
               <p class="lead">
                 Browse HRBMP survey information, biological observations,
                 environmental measurements, and photos of preserved specimens.
@@ -247,14 +247,8 @@
           <a class="logo-card" href="https://hudsonriver.org/" target="_blank" rel="noopener">
             <img src="assets/acknowledgements/hudson-river-foundation-color.svg" alt="Hudson River Foundation" width="96" height="45" loading="lazy" decoding="async" />
           </a>
-          <a class="logo-card" href="https://www.noaa.gov/" target="_blank" rel="noopener">
-            <img src="assets/acknowledgements/noaa.svg" alt="NOAA" width="360" height="360" loading="lazy" decoding="async" />
-          </a>
           <a class="logo-card" href="https://nyseagrant.org/" target="_blank" rel="noopener">
             <img src="assets/acknowledgements/new-york-sea-grant-color.jpg" alt="New York Sea Grant" width="340" height="239" loading="lazy" decoding="async" />
-          </a>
-          <a class="logo-card" href="https://www.stonybrookmedicine.edu/" target="_blank" rel="noopener">
-            <img src="assets/acknowledgements/stony-brook-medicine.png" alt="Stony Brook Medicine" width="1130" height="246" loading="lazy" decoding="async" />
           </a>
           <a class="logo-card" href="https://www.entergy.com/" target="_blank" rel="noopener">
             <img src="assets/acknowledgements/entergy.png" alt="Entergy" width="340" height="156" loading="lazy" decoding="async" />
@@ -431,20 +425,24 @@
     <section class="tab-page" id="news" data-tab-page="news">
       <div class="page-header"><h1>Version Updates</h1></div>
       <div class="news-list">
-        <article id="release-1-2-7" aria-labelledby="release-1-2-7-title">
-          <div class="news-meta"><time datetime="2026-11-23">November 23, 2026</time></div>
-          <h2 id="release-1-2-7-title">Beta Version 1.2.7</h2>
+        <article id="release-1-2-8" aria-labelledby="release-1-2-8-title">
+          <div class="news-meta"><time datetime="2026-12-01">December 1, 2026</time></div>
+          <h2 id="release-1-2-8-title">Beta Version 1.2.8</h2>
           <ul class="version-updates">
-            <li><strong>Education materials:</strong> complete Fish Tales species profiles with photographs, life histories, ecological roles, and monitoring context.</li>
-            <li><strong>Classroom activities:</strong> interactive survey design with live budgeting, fish life-stage matching, and printable learning materials.</li>
-            <li><strong>Supplementary resources:</strong> survey background and challenge slides with in-page PDF previews and downloadable PowerPoint and PDF files.</li>
+            <li><strong>Data requests:</strong> fixed signed-out submissions, including a missing API-key issue; verified biological, environmental, and specimen-image requests on the live site.</li>
+            <li><strong>Life-stage filtering:</strong> specimen images now use FJS filename codes and dictionary stage names; clarified available fish-image counts and catalog labels.</li>
+            <li><strong>Filters and maps:</strong> added river-distance filters with miles and kilometers, environmental units, survey labels, and clearer region references.</li>
+            <li><strong>Navigation and reporting:</strong> dropdowns stay open for submenu selection, with keyboard and touch support; improved search, page navigation, and issue-report drafts.</li>
+            <li><strong>Education:</strong> added the supplied fish-matching worksheet as a printable PDF and editable Word download.</li>
+            <li><strong>Homepage and research:</strong> updated program text, research order, publications, and survey links; reordered acknowledgements and removed NOAA and Stony Brook Medicine.</li>
           </ul>
         </article>
       </div>
       <details class="release-history">
         <summary>Earlier version updates</summary>
         <ul class="version-updates">
-            <li>Beta 1.2.6: Organized research, publications, data access, species resources, request management, and institutional acknowledgements.</li>
+          <li>Beta 1.2.7: Added Fish Tales profiles, classroom activities, and downloadable teaching slides.</li>
+          <li>Beta 1.2.6: Organized research, publications, data access, species resources, request management, and institutional acknowledgements.</li>
           <li>Beta 1.2.5: Research tabs, verified projects, year-grouped publications, species photos, regional heatmaps, and homepage acknowledgements.</li>
           <li>Beta 1.2.4: River-region diagrams show catalog-specific totals across biological, environmental, and image pages.</li>
           <li>Beta 1.2.3: Hide mismatched uploads throughout public results, filters, maps, requests, and caches.</li>
@@ -4208,9 +4206,9 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
   <script src="config.js"></script>
-  <script src="archive.js?v=1.2.7-review"></script>
-  <script src="archive-cache.js?v=1.2.7"></script>
-  <script src="app.js?v=1.2.7-navigation"></script>
-  <script src="education-activities.js?v=1.2.7-navigation"></script>
+  <script src="archive.js?v=1.2.8"></script>
+  <script src="archive-cache.js?v=1.2.8"></script>
+  <script src="app.js?v=1.2.8"></script>
+  <script src="education-activities.js?v=1.2.8"></script>
 </body>
 </html>

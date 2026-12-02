@@ -326,7 +326,7 @@ def build(data: dict) -> None:
         for index, profile in enumerate(profiles)
     ) + "\n"
     text = text[:start] + pages + text[end:]
-    stylesheet = '  <link rel="stylesheet" href="fish-tales.css?v=1.2.7" />'
+    stylesheet = '  <link rel="stylesheet" href="fish-tales.css?v=1.2.8" />'
     if 'href="fish-tales.css?' not in text:
         text = text.replace("</head>", stylesheet + "\n</head>")
     INDEX.write_text("\n".join(line.rstrip() for line in text.splitlines()) + "\n", encoding="utf-8", newline="\n")

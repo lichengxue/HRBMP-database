@@ -190,14 +190,14 @@ def build(data: dict) -> None:
     text = text.replace('data-tab-link="education-classroom">Classroom Materials</a>', 'data-tab-link="education-classroom">Classroom Activities</a>')
     text = text.replace('<h2>Classroom Materials</h2>', '<h2>Classroom Activities</h2>')
     text = text.replace("Future worksheet packets, slides, vocabulary lists, and printable activity sheets for teachers and outreach partners.", 'Design a fisheries survey or match young fish to adults. <a href="#education-classroom" data-tab-link="education-classroom">Open classroom activities &rarr;</a>')
-    css = '  <link rel="stylesheet" href="education-activities.css?v=1.2.7-navigation" />'
+    css = '  <link rel="stylesheet" href="education-activities.css?v=1.2.8" />'
     if 'href="education-activities.css?' not in text:
         text = text.replace("</head>", css + "\n</head>")
-    text = re.sub(r'(href="education-activities.css\?v=)[^\"]+', r'\g<1>1.2.7-navigation', text)
-    js = '  <script src="education-activities.js?v=1.2.7-navigation"></script>'
+    text = re.sub(r'(href="education-activities.css\?v=)[^\"]+', r'\g<1>1.2.8', text)
+    js = '  <script src="education-activities.js?v=1.2.8"></script>'
     if 'src="education-activities.js?' not in text:
         text = text.replace("</body>", js + "\n</body>")
-    text = re.sub(r'(src="education-activities.js\?v=)[^\"]+', r'\g<1>1.2.7-navigation', text)
+    text = re.sub(r'(src="education-activities.js\?v=)[^\"]+', r'\g<1>1.2.8', text)
     INDEX.write_text(text, encoding="utf-8", newline="\n")
 
 

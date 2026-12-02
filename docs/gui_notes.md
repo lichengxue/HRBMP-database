@@ -29,12 +29,12 @@ These files are exported from SQLite by `scripts/03_export_gui_data.R`.
   clickable official logos on white cards, without captions. It includes
   Normandeau Associates, Hudson River Park, Billion Oyster Project, and
   Riverkeeper among the supporting organizations; there is no
-  separate Collaborators section. Stony Brook University and the Fast Impact
-  Fund are omitted from the funding grid. Agency logos do not appear on either
+  separate Collaborators section. Stony Brook University, the Fast Impact
+  Fund, Stony Brook Medicine, and NOAA are omitted from the funding grid. Agency logos do not appear on either
   research page. All acknowledgement images are local files with source and
   integrity records in `gui/assets/acknowledgements/README.md`.
-- Displays Beta Version 1.2.7. Version Updates presents a dated release with
-  three major-change highlights and expandable earlier updates. HRBMP News
+- Displays Beta Version 1.2.8. Version Updates presents a December 1, 2026 release with
+  six major-change highlights and expandable earlier updates, including Beta 1.2.7. HRBMP News
   remains a separate page with official source links.
 - Fish Tales has 16 complete species profiles and a search by common or
   scientific name. Classroom Activities includes survey design with a live
